@@ -1,0 +1,3086 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{hyperref}
+\usepackage{bookmark}
+\usepackage{enumitem}
+\usepackage{parskip}
+\usepackage{listings}
+\usepackage{xcolor}
+
+\lstset{
+    language=Java,
+    basicstyle=\ttfamily\small,
+    keywordstyle=\color{blue},
+    stringstyle=\color{purple},
+    commentstyle=\color{gray},
+    showstringspaces=false,
+    frame=single,
+    breaklines=true
+}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    citecolor=blue,
+    urlcolor=blue,
+    pdftitle={OOP Java Topics - Index},
+    pdfauthor={Forhad Hossen Himu, CSE 65-A}
+}
+
+\title{---OOP Java Topics---}
+\author{Forhad Hossen Himu\\CSE 65-A}
+\date{\today}
+
+
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+
+\section*{Index (click to jump to topic)}
+\addcontentsline{toc}{section}{Index}
+
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+  \item \hyperref[sec:encapsulation]{1. Encapsulation}
+    \begin{itemize}[leftmargin=*,itemsep=1pt]
+      \item \hyperref[sub:enc-classes]{Classes}
+      \item \hyperref[sub:enc-objects]{Objects}
+      \item \hyperref[sub:enc-datahiding]{Data Hiding}
+      \item \hyperref[sub:enc-accessmod]{Access Modifiers}
+        \begin{itemize}[leftmargin=*,itemsep=0pt]
+          \item \hyperref[subsub:enc-private]{private}
+          \item \hyperref[subsub:enc-protected]{protected}
+          \item \hyperref[subsub:enc-public]{public}
+          \item \hyperref[subsub:enc-default]{default}
+        \end{itemize}
+      \item \hyperref[sub:enc-getters]{Getters}
+      \item \hyperref[sub:enc-setters]{Setters}
+      \item \hyperref[sub:enc-constructors]{Constructors}
+        \begin{itemize}[leftmargin=*,itemsep=0pt]
+          \item \hyperref[subsub:enc-defaultctor]{Default Constructor}
+          \item \hyperref[subsub:enc-paramctor]{Parameterized Constructor}
+          \item \hyperref[subsub:enc-copyctor]{Copy Constructor (conceptual)}
+        \end{itemize}
+      \item \hyperref[sub:enc-this]{\texttt{this} keyword}
+      \item \hyperref[sub:enc-immutable]{Immutable Class}
+    \end{itemize}
+
+  \item \hyperref[sec:inheritance]{2. Inheritance}
+    \begin{itemize}[leftmargin=*,itemsep=1pt]
+      \item \hyperref[sub:inh-extends]{\texttt{extends} keyword}
+      \item \hyperref[sub:inh-parent]{Parent Class (Super Class)}
+      \item \hyperref[sub:inh-child]{Child Class (Subclass)}
+      \item \hyperref[sub:inh-isa]{IS-A Relationship}
+      \item \hyperref[sub:inh-hasa]{HAS-A Relationship}
+      \item \hyperref[sub:inh-types]{Types of Inheritance}
+        \begin{itemize}[leftmargin=*,itemsep=0pt]
+          \item \hyperref[subsub:inh-single]{Single Inheritance}
+          \item \hyperref[subsub:inh-multilevel]{Multilevel Inheritance}
+          \item \hyperref[subsub:inh-hierarchical]{Hierarchical Inheritance}
+          \item \hyperref[subsub:inh-multiple]{Multiple Inheritance (via Interface)}
+          \item \hyperref[subsub:inh-hybrid]{Hybrid Inheritance}
+        \end{itemize}
+      \item \hyperref[sub:inh-overriding]{Method Overriding}
+      \item \hyperref[sub:inh-runtimepoly]{Runtime Polymorphism}
+      \item \hyperref[sub:inh-ctorinher]{Constructor Inheritance}
+      \item \hyperref[sub:inh-ctorchain]{Constructor Chaining}
+        \begin{itemize}[leftmargin=*,itemsep=0pt]
+          \item \hyperref[subsub:inh-supercall]{\texttt{super()}}
+          \item \hyperref[subsub:inh-thiscall]{\texttt{this()}}
+        \end{itemize}
+      \item \hyperref[sub:inh-super]{\texttt{super} keyword}
+        \begin{itemize}[leftmargin=*,itemsep=0pt]
+          \item \hyperref[subsub:inh-super-vars]{super with variables}
+          \item \hyperref[subsub:inh-super-methods]{super with methods}
+          \item \hyperref[subsub:inh-super-ctor]{super with constructor}
+        \end{itemize}
+      \item \hyperref[sub:inh-final]{Final Keyword in Inheritance}
+        \begin{itemize}[leftmargin=*,itemsep=0pt]
+          \item \hyperref[subsub:inh-finalclass]{final class}
+          \item \hyperref[subsub:inh-finalmethod]{final method}
+        \end{itemize}
+      \item \hyperref[sub:inh-upcast]{Upcasting}
+      \item \hyperref[sub:inh-downcast]{Downcasting}
+    \end{itemize}
+
+  \item \hyperref[sec:polymorphism]{3. Polymorphism}
+    \begin{itemize}[leftmargin=*,itemsep=1pt]
+      \item \hyperref[sub:poly-compile]{Compile-Time Polymorphism}
+        \begin{itemize}[leftmargin=*,itemsep=0pt]
+          \item \hyperref[subsub:poly-methodoverload]{Method Overloading}
+          \item \hyperref[subsub:poly-ctoroverload]{Constructor Overloading}
+        \end{itemize}
+      \item \hyperref[sub:poly-runtime]{Runtime Polymorphism}
+        \begin{itemize}[leftmargin=*,itemsep=0pt]
+          \item \hyperref[subsub:poly-methodoverride]{Method Overriding}
+        \end{itemize}
+      \item \hyperref[sub:poly-dmd]{Dynamic Method Dispatch}
+      \item \hyperref[sub:poly-covariant]{Covariant Return Types}
+      \item \hyperref[sub:poly-operator]{Operator Overloading (Not supported except \texttt{+} for Strings)}
+    \end{itemize}
+
+  \item \hyperref[sec:abstraction]{4. Abstraction}
+    \begin{itemize}[leftmargin=*,itemsep=1pt]
+      \item \hyperref[sub:abs-abstractclass]{Abstract Class}
+      \item \hyperref[sub:abs-abstractmethod]{Abstract Methods}
+      \item \hyperref[sub:abs-partial]{Partial Abstraction}
+      \item \hyperref[sub:abs-interface]{Interfaces}
+      \item \hyperref[sub:abs-default]{Default Methods in Interface}
+      \item \hyperref[sub:abs-staticmethod]{Static Methods in Interface}
+      \item \hyperref[sub:abs-multinherit]{Multiple Inheritance via Interface}
+      \item \hyperref[sub:abs-functional]{Functional Interface}
+      \item \hyperref[sub:abs-marker]{Marker Interface}
+      \item \hyperref[sub:abs-diff]{Difference: Abstract Class vs Interface}
+    \end{itemize}
+
+  \item \hyperref[sec:error]{5. Error Handling (Exception Handling)}
+    \begin{itemize}[leftmargin=*,itemsep=1pt]
+      \item \hyperref[sub:err-hierarchy]{Exception Hierarchy}
+        \begin{itemize}[leftmargin=*,itemsep=0pt]
+          \item \hyperref[subsub:err-throwable]{Throwable}
+          \item \hyperref[subsub:err-exception]{Exception}
+          \item \hyperref[subsub:err-runtimeexception]{RuntimeException}
+          \item \hyperref[subsub:err-error]{Error}
+        \end{itemize}
+      \item \hyperref[sub:err-checked]{Checked Exceptions}
+      \item \hyperref[sub:err-unchecked]{Unchecked Exceptions}
+      \item \hyperref[sub:err-try]{try block}
+      \item \hyperref[sub:err-catch]{catch block}
+      \item \hyperref[sub:err-finally]{finally block}
+      \item \hyperref[sub:err-throw]{throw keyword}
+      \item \hyperref[sub:err-throws]{throws keyword}
+      \item \hyperref[sub:err-multicatch]{Multiple catch blocks}
+      \item \hyperref[sub:err-nested]{Nested try-catch}
+      \item \hyperref[sub:err-trywith]{try-with-resources}
+      \item \hyperref[sub:err-custom]{Custom Exceptions}
+      \item \hyperref[sub:err-common]{Common Exceptions}
+        \begin{itemize}[leftmargin=*,itemsep=0pt]
+          \item \hyperref[subsub:err-npe]{NullPointerException}
+          \item \hyperref[subsub:err-aioob]{ArrayIndexOutOfBoundsException}
+          \item \hyperref[subsub:err-arith]{ArithmeticException}
+          \item \hyperref[subsub:err-numberformat]{NumberFormatException}
+          \item \hyperref[subsub:err-classcast]{ClassCastException}
+          \item \hyperref[subsub:err-illegal]{IllegalArgumentException}
+          \item \hyperref[subsub:err-io]{IOException}
+          \item \hyperref[subsub:err-fnf]{FileNotFoundException}
+        \end{itemize}
+    \end{itemize}
+
+  \item \hyperref[sec:additional]{6. Additional Important OOP Topics}
+    \begin{itemize}[leftmargin=*,itemsep=1pt]
+      \item \hyperref[sub:add-packages]{Packages}
+      \item \hyperref[sub:add-objectclass]{Superclass Object Class}
+        \begin{itemize}[leftmargin=*,itemsep=0pt]
+          \item \hyperref[subsub:add-tostring]{toString()}
+          \item \hyperref[subsub:add-equals]{equals()}
+          \item \hyperref[subsub:add-hashcode]{hashCode()}
+          \item \hyperref[subsub:add-finalize]{finalize()}
+        \end{itemize}
+      \item \hyperref[sub:add-static]{Static Keyword}
+        \begin{itemize}[leftmargin=*,itemsep=0pt]
+          \item \hyperref[subsub:add-staticvar]{static variable}
+          \item \hyperref[subsub:add-staticmethod]{static method}
+          \item \hyperref[subsub:add-staticblock]{static block}
+        \end{itemize}
+      \item \hyperref[sub:add-encabs]{Encapsulation vs Abstraction}
+      \item \hyperref[sub:add-isa-vs-hasa]{IS-A vs HAS-A}
+      \item \hyperref[sub:add-nested]{Nested Classes}
+        \begin{itemize}[leftmargin=*,itemsep=0pt]
+          \item \hyperref[subsub:add-memberinner]{Member Inner Class}
+          \item \hyperref[subsub:add-staticnested]{Static Nested Class}
+          \item \hyperref[subsub:add-localinner]{Local Inner Class}
+          \item \hyperref[subsub:add-anonymousinner]{Anonymous Inner Class}
+        \end{itemize}
+    \end{itemize}
+
+\end{itemize}
+
+\clearpage
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% MAIN CONTENT: each topic / subtopic / subsubtopic as sections
+% (Placeholders for you to write later)
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% 1 Encapsulation
+\section{Encapsulation}\label{sec:encapsulation}
+\vspace{1ex}
+\noindent\textbf{Topic: Encapsulation}\par
+\vspace{2ex}
+\noindent Notes: \dotfill
+Encapsulation is the process of wrapping data (variables) and methods into a single unit called a \textbf{class}. 
+It protects data by restricting direct access using access modifiers like \texttt{private}.
+
+\textbf{Uses of Encapsulation:}
+\begin{itemize}
+    \item Protects data from unauthorized access.
+    \item Increases security by using getters and setters.
+    \item Improves code maintainability.
+    \item Allows controlled modification of data.
+\end{itemize}
+
+
+\subsection{Classes}\label{sub:enc-classes}
+\vspace{1ex}
+\noindent\textbf{Topic: Classes}\par
+\vspace{2ex}
+\noindent Notes: \dotfill
+A \textbf{class} is a blueprint that defines variables and methods for creating objects.
+
+\textbf{Why we need classes:}
+\begin{itemize}
+    \item Organize code into logical units.
+    \item Reuse the same structure to create many objects.
+    \item Improve maintainability and readability.
+\end{itemize}
+
+\textbf{Why multiple classes are better than one:}
+\begin{itemize}
+    \item Each class handles a single responsibility.
+    \item Easier to debug and modify.
+    \item Increases reusability and scalability.
+    \item Makes teamwork and large projects manageable.
+\end{itemize}
+
+
+
+\subsection{Objects}\label{sub:enc-objects}
+\vspace{1ex}
+\noindent\textbf{Topic: Objects}\par
+\vspace{2ex}
+\noindent Notes: \dotfill
+An \textbf{object} is an instance of a class. It represents a real-world entity and contains its own data and behavior.
+
+\textbf{Connection to class:}
+Objects are created from classes; a class defines the structure, and an object uses that structure in memory.
+
+\textbf{Why we need objects:}
+\begin{itemize}
+    \item To access class methods and variables.
+    \item To model real-world things in code.
+    \item To store data for each separate instance.
+\end{itemize}
+
+\textbf{Example in Java:}
+
+\begin{lstlisting}[language=Java]
+class Car {
+    String color = "Red";
+    void showColor() {
+        System.out.println(color);
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Car obj = new Car(); // object creation
+        obj.showColor();     // calling method
+    }
+}
+\end{lstlisting}
+
+
+\subsection{Data Hiding}\label{sub:enc-datahiding}
+\vspace{1ex}
+\noindent\textbf{Topic: Data Hiding}\par
+\vspace{2ex}
+\noindent Notes: \dotfill
+\textbf{Data Hiding} means keeping class variables private so they cannot be accessed directly from outside the class. It protects sensitive data and allows access only through controlled methods like getters and setters.
+
+\textbf{Use in real life:}  
+Similar to an ATM where the internal balance cannot be accessed directly. You can only interact through specific options (withdraw, deposit), not by touching the actual stored data.
+
+\textbf{Java Example:}
+
+\begin{lstlisting}
+class BankAccount {
+    private double balance; // data hidden
+
+    public void deposit(double amount) {
+        balance += amount;
+    }
+
+    public double getBalance() {
+        return balance; // controlled access
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        BankAccount acc = new BankAccount();
+        acc.deposit(500);
+        System.out.println("Balance: " + acc.getBalance());
+    }
+}
+\end{lstlisting}
+
+
+\subsection{Access Modifiers}\label{sub:enc-accessmod}
+\vspace{1ex}
+\noindent\textbf{Topic: Access Modifiers}\par
+\vspace{2ex}
+\noindent Notes: \dotfill
+\textbf{Access Modifiers} are keywords used to set the visibility or accessibility of classes, methods, and variables.
+
+\textbf{Use in real life:}  
+Similar to doors in a building: some doors are public (everyone can enter), some are private (only authorized people), and some are restricted to certain areas. They control who can access what.
+
+\textbf{Types of Access Modifiers:}
+\begin{itemize}
+    \item \texttt{private}
+    \item \texttt{default} (no keyword)
+    \item \texttt{protected}
+    \item \texttt{public}
+\end{itemize}
+
+
+
+\subsubsection{private}\label{subsub:enc-private}
+\vspace{1ex}
+\noindent\textbf{}\par
+\vspace{2ex}
+\noindent Notes: \dotfill
+\textbf{Use in real life:}  
+Private restricts access to sensitive data or actions, similar to a personal diary or a safe that only the owner can access. It ensures confidentiality and prevents unauthorized use.
+
+\subsubsection{protected}\label{subsub:enc-protected}
+\vspace{1ex}
+\noindent\textbf{}\par
+\vspace{2ex}
+\noindent Notes: \dotfill
+\textbf{Use in real life:}  
+Protected allows access only to trusted parties, similar to a family photo album that only family members can view. It shares information in a controlled way while restricting outsiders.
+
+
+\subsubsection{public}\label{subsub:enc-public}
+\vspace{1ex}
+\noindent\textbf{}\par
+\vspace{2ex}
+\noindent Notes: \dotfill
+\textbf{Use in real life:}  
+Public allows access to everyone, similar to a public park or notice board that anyone can use or see. It makes information or resources openly available.
+
+
+\subsubsection{default}\label{subsub:enc-default}
+\vspace{1ex}
+\noindent\textbf{}\par
+\vspace{2ex}
+\noindent Notes: \dotfill
+\textbf{Use in real life:}  
+Default allows access within a restricted group, similar to a staff-only room in an office. Only people within the same organization or area can access it.
+
+
+
+\textbf{Java Examples for Access Modifiers:}
+
+\begin{lstlisting}[language=Java]
+// ----------------------
+// Same Package Examples
+// ----------------------
+
+// File: Person.java (Same package)
+package mypackage;
+
+public class Person {
+    private String name;          // private: accessible only inside this class
+    int age;                      // default: accessible within same package
+    protected String address;      // protected: accessible in same package & subclasses
+    public String country;         // public: accessible everywhere
+
+    // Getter for private variable
+    public String getName() {
+        return name;
+    }
+
+    // Setter for private variable
+    public void setName(String n) {
+        name = n;
+    }
+}
+
+// File: Employee.java (Same package)
+package mypackage;
+
+public class Employee {
+    public void show() {
+        Person p = new Person();
+
+        // System.out.println(p.name); // (no) private, not accessible
+        System.out.println(p.age);      // (yes) default, same package
+        System.out.println(p.address);  // (yes) protected, same package
+        System.out.println(p.country);  // (yes) public, accessible
+    }
+}
+\end{lstlisting}
+
+\begin{lstlisting}[language=Java]
+// ----------------------
+// Subclass in Same Package
+// ----------------------
+
+// File: Manager.java (Same package)
+package mypackage;
+
+public class Manager extends Person {
+    public void display() {
+        // System.out.println(name); // (no) private, cannot access
+        System.out.println(age);       // (yes) default, same package
+        System.out.println(address);   // (yes) protected, subclass same package
+        System.out.println(country);   // (yes) public
+    }
+}
+\end{lstlisting}
+
+\begin{lstlisting}[language=Java]
+// ----------------------
+// Different Package Examples
+// ----------------------
+
+// File: Person.java (Package: mypackage)
+package mypackage;
+
+public class Person {
+    private String name;         
+    int age;                     
+    protected String address;     
+    public String country;        
+    
+    public String getName() { return name; }
+    public void setName(String n) { name = n; }
+}
+
+// File: External.java (Package: otherpackage)
+package otherpackage;
+
+import mypackage.Person;
+
+public class External {
+    public void access() {
+        Person p = new Person();
+        // System.out.println(p.name); // (no) private
+        // System.out.println(p.age);  // (no) default, different package
+        // System.out.println(p.address); // (no) protected, not subclass
+        System.out.println(p.country);  // (yes)public, accessible everywhere
+    }
+}
+
+// File: ExternalChild.java (Package: otherpackage)
+package otherpackage;
+
+import mypackage.Person;
+
+public class ExternalChild extends Person {
+    public void display() {
+        // System.out.println(name); // (no) private
+        // System.out.println(age);  // (no) default, different package
+        System.out.println(address);   // (yes) protected, subclass in different package
+        System.out.println(country);   // (yes)public
+    }
+}
+\end{lstlisting}
+
+\textbf{Notes:}  
+- \texttt{private} → only inside same class  
+- \texttt{default} → same package  
+- \texttt{protected} → same package + subclass (any package)  
+- \texttt{public} → accessible everywhere  
+- Always use getters/setters for private variables to follow encapsulation.
+
+
+
+
+
+
+
+\subsection{Getters}\label{sub:enc-getters}
+\vspace{1ex}
+\noindent\textbf{Topic: Getters}\par
+\vspace{2ex}
+\noindent Notes: \dotfill
+\textbf{Getters:}  
+Getters are methods used to \textbf{retrieve the value of private variables} from a class. They provide controlled access to data while keeping it hidden.
+
+\textbf{Naming:}  
+The method name usually starts with \texttt{get} followed by the variable name (e.g., \texttt{getName}), but it is not mandatory. Any valid method name can be used as long as it returns the variable value.
+
+\textbf{Examples:} Already covered in the previous code (see Person class).
+
+
+\subsection{Setters}\label{sub:enc-setters}
+\vspace{1ex}
+\noindent\textbf{Topic: Setters}\par
+\vspace{2ex}
+\noindent Notes: \dotfill
+\textbf{Setters:}  
+Setters are methods used to \textbf{modify or update the value of private variables} in a class. They provide controlled access to change data while keeping it protected.
+
+\textbf{Naming:}  
+The method name usually starts with \texttt{set} followed by the variable name (e.g., \texttt{setName}), but it is not mandatory. Any valid method name can be used to update the variable.
+
+\textbf{Examples:} Already covered in the previous code (see Person class).
+
+
+\subsection{Constructors}\label{sub:enc-constructors}
+\vspace{1ex}
+\noindent\textbf{Topic: Constructors}\par
+\vspace{2ex}
+\noindent Notes: \dotfill
+\textbf{Constructor:}  
+A constructor is a special method in a class that is automatically called when an object is created. It has the same name as the class and does not have a return type.
+
+\textbf{Why used:}  
+- To initialize objects with default or specific values.  
+- To set up necessary states or properties when an object is created.  
+- To simplify object creation by avoiding multiple method calls after creation.
+
+\textbf{Real-life use:}  
+Similar to filling out a registration form when joining a club or opening a bank account: you provide initial information so the object (member/account) is ready to use immediately.
+\begin{itemize}
+    \item Default Constructor
+    \item Parameterized Constructor
+    \item Copy Constructor
+\end{itemize}
+
+
+\subsubsection{Default Constructor}\label{subsub:enc-defaultctor}
+\vspace{1ex}
+\noindent\textbf{Topic: Default Constructor}\par
+\vspace{2ex}
+\noindent Notes: \dotfill
+\textbf{Default Constructor:}  
+A default constructor is a constructor with no parameters. It is automatically provided by Java if no constructor is defined in the class.  
+It initializes objects with default values (e.g., 0 for numbers, null for objects, false for boolean).
+
+
+\subsubsection{Parameterized Constructor}\label{subsub:enc-paramctor}
+\vspace{1ex}
+\noindent\textbf{Topic: Parameterized Constructor}\par
+\vspace{2ex}
+\noindent Notes: \dotfill
+\textbf{Parameterized Constructor:}  
+A parameterized constructor is a constructor that takes arguments to initialize an object with specific values at the time of creation.
+
+\textbf{Why used:}  
+- To create objects with customized initial states.  
+- To avoid multiple method calls to set values after object creation.  
+
+\textbf{Real-life example:}  
+Like when booking a flight ticket online: you provide details (name, seat, destination) while creating the ticket object, so it is ready with the exact information immediately.
+
+
+\subsubsection{Copy Constructor (conceptual)}\label{subsub:enc-copyctor}
+\vspace{1ex}
+\noindent\textbf{Topic: Copy Constructor (conceptual)}\par
+\vspace{2ex}
+\noindent Notes: \dotfill
+\textbf{Copy Constructor (conceptual):}  
+A copy constructor is a constructor that creates a new object as a copy of an existing object. It duplicates the values of the original object's properties into the new object.
+
+\textbf{Why used:}  
+- To create a new object with the same state as an existing object.  
+- To avoid manually copying each property.  
+- Useful when passing objects without affecting the original.
+
+\textbf{Real-life example:}  
+Like photocopying a document: you get a new copy with the same content as the original, while the original remains unchanged.
+
+
+\subsection{\texttt{this} keyword}\label{sub:enc-this}
+\vspace{1ex}
+\noindent\textbf{Topic: \texttt{this} keyword}\par
+\vspace{2ex}
+\noindent Notes: \dotfill
+\textbf{Use of \texttt{this} keyword:}  
+The \texttt{this} keyword is used to refer to the current object of the class. It is commonly used to distinguish between class variables and parameters with the same name.
+
+\textbf{How it works:}  
+When a parameter has the same name as a class variable, \texttt{this.variableName} refers to the class variable, while \texttt{variableName} refers to the parameter.
+
+\textbf{Example:}
+\begin{lstlisting}[language=Java]
+class Person {
+    String name;
+    Person(String name) {
+        this.name = name; // 'this.name' = class variable, 'name' = constructor parameter
+    }
+}
+\end{lstlisting}
+
+
+\subsection{Immutable Class}\label{sub:enc-immutable}
+\vspace{1ex}
+\noindent\textbf{Topic: Immutable Class}\par
+\vspace{2ex}
+\noindent Notes: \dotfill
+\textbf{Immutable Class:}  
+An immutable class is a class whose objects cannot be modified once they are created. All fields are usually private and final, and no setters are provided.
+
+\textbf{Why used:}  
+- To ensure data consistency and security.  
+- To prevent accidental changes to objects.  
+- Useful in multithreading to avoid synchronization issues.
+
+
+\textbf{Real-life example:}  
+Like a passport or a certificate: once issued, its details cannot be changed. You can only create a new one if needed.
+
+\textbf{Example: Constructors, this keyword, and Immutable Class}
+
+
+
+
+\begin{lstlisting}[language=Java]
+// Immutable class
+final class IDCard {
+    private final String name;
+    private final int age;
+
+    // Parameterized constructor
+    public IDCard(String name, int age) {
+        this.name = name;
+        this.age = age;
+    }
+
+    // Copy constructor
+    public IDCard(IDCard other) {
+        this.name = other.name;
+        this.age = other.age;
+    }
+
+    // Getters only
+    public String getName() { return name; }
+    public int getAge() { return age; }
+}
+
+// Class with multiple constructors
+class Person {
+    String name;
+    int age;
+
+    // Default constructor
+    Person() {
+        name = "Unknown";
+        age = 0;
+    }
+
+    // Parameterized constructor
+    Person(String name, int age) {
+        this.name = this.name = name; // this refers to current object
+        this.age = age;
+    }
+
+    // Copy constructor
+    Person(Person p) {
+        this.name = p.name;
+        this.age = p.age;
+    }
+
+    void show() {
+        System.out.println("Name: " + name + ", Age: " + age);
+    }
+}
+
+// Main class
+public class Main {
+    public static void main(String[] args) {
+        // Default constructor
+        Person p1 = new Person();
+        p1.show();
+
+        // Parameterized constructor
+        Person p2 = new Person("Ali", 25);
+        p2.show();
+
+        // Copy constructor
+        Person p3 = new Person(p2);
+        p3.show();
+
+        // Immutable class usage
+        IDCard id1 = new IDCard("Sara", 30);
+        IDCard id2 = new IDCard(id1); // copy constructor
+        System.out.println("IDCard Name: " + id2.getName() + ", Age: " + id2.getAge());
+    }
+}
+\end{lstlisting}
+
+
+
+
+\clearpage
+
+% 2 Inheritance
+\section{Inheritance}\label{sec:inheritance}
+\vspace{1ex}
+\noindent\textbf{Topic: Inheritance}\par
+\vspace{2ex}
+\noindent Notes: \dotfill
+\textbf{Inheritance:}  
+Inheritance is a mechanism in Java where one class (child/subclass) acquires the properties and behaviors (fields and methods) of another class (parent/superclass). It allows code reusability and hierarchical relationships between classes.
+
+\textbf{Why used:}  
+- To promote code reusability and reduce redundancy.  
+- To establish a natural hierarchy between classes.  
+- To allow polymorphism and extend existing functionality without modifying the original class.
+
+\textbf{Real-life examples:}  
+- A \textit{Car} class can inherit from a general \textit{Vehicle} class (all cars are vehicles).  
+- A \textit{Manager} class can inherit from an \textit{Employee} class (managers are employees).  
+- Animals: \textit{Dog} and \textit{Cat} classes can inherit from \textit{Animal} class.
+
+
+
+\subsection{\texttt{extends} keyword}\label{sub:inh-extends}
+\vspace{1ex}
+\noindent\textbf{Topic: \texttt{extends} keyword}\par
+\vspace{2ex}
+\noindent Notes: \dotfill
+\textbf{\texttt{extends} keyword:}  
+The \texttt{extends} keyword is used in Java to indicate that a class is inheriting from another class (the parent/superclass). It establishes an \textbf{is-a} relationship between the child and parent class.
+
+\textbf{Use:}  
+- To enable a subclass to inherit fields and methods from a superclass.  
+- To promote code reusability and maintain a class hierarchy.
+
+
+\subsection{Parent Class (Super Class)}\label{sub:inh-parent}
+\vspace{1ex}
+\noindent\textbf{Topic: Parent Class (Super Class)}\par
+\vspace{2ex}
+\noindent Notes: \dotfill
+\textbf{Parent Class (Super Class):}  
+A parent class, also called a superclass, is the class whose properties (fields) and behaviors (methods) are inherited by another class (child/subclass). It provides common functionality that can be shared among multiple subclasses.
+
+
+
+\subsection{Child Class (Subclass)}\label{sub:inh-child}
+\vspace{1ex}
+\noindent\textbf{Topic: Child Class (Subclass)}\par
+\vspace{2ex}
+\noindent Notes: \dotfill
+\textbf{Child Class (Subclass):}  
+A child class, also called a subclass, is a class that inherits properties and methods from a parent (super) class. It can use, extend, or modify the inherited features and can also have its own additional properties and methods.
+
+
+\subsection{IS-A Relationship}\label{sub:inh-isa}
+\vspace{1ex}
+\noindent\textbf{Topic: IS-A Relationship}\par
+\vspace{2ex}
+\noindent Notes: \dotfill
+\textbf{IS-A Relationship:}  
+IS-A relationship represents inheritance in Java, where a subclass is a type of its superclass. It defines a hierarchical relationship, meaning the child “is a” type of the parent class.
+
+\textbf{Real-life examples:}  
+- A \textit{Car} \textbf{is a} \textit{Vehicle}.  
+- A \textit{Dog} \textbf{is an} \textit{Animal}.  
+- A \textit{Manager} \textbf{is an} \textit{Employee}.
+
+\textbf{Java Example:}
+
+\begin{lstlisting}[language=Java]
+// Parent class
+class Vehicle {
+    void start() {
+        System.out.println("Vehicle starts");
+    }
+}
+
+// Child class (IS-A relationship)
+class Car extends Vehicle {
+    void drive() {
+        System.out.println("Car is driving");
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Car c = new Car();  // Car IS-A Vehicle
+        c.start();          // inherited method
+        c.drive();          // own method
+    }
+}
+\end{lstlisting}
+
+
+
+\subsection{HAS-A Relationship}\label{sub:inh-hasa}
+\vspace{1ex}
+\noindent\textbf{Topic: HAS-A Relationship}\par
+\vspace{2ex}
+\noindent Notes: \dotfill
+\textbf{HAS-A Relationship:}  
+HAS-A relationship represents composition or aggregation in Java, where a class contains references to objects of another class as its members. It defines a “has a” relationship, meaning one class contains another.
+
+\textbf{Real-life examples:}  
+- A \textit{Car} \textbf{has an} \textit{Engine}.  
+- A \textit{Library} \textbf{has many} \textit{Books}.  
+- A \textit{Person} \textbf{has a} \textit{Address}.
+
+\textbf{Java Example:}
+
+\begin{lstlisting}[language=Java]
+// Engine class
+class Engine {
+    void start() {
+        System.out.println("Engine starts");
+    }
+}
+
+// Car class (HAS-A relationship)
+class Car {
+    Engine engine; // Car HAS-A Engine
+
+    Car() {
+        engine = new Engine();
+    }
+
+    void startCar() {
+        engine.start(); // delegating behavior
+        System.out.println("Car is driving");
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Car c = new Car();
+        c.startCar();
+    }
+}
+\end{lstlisting}
+
+
+\subsection{Types of Inheritance}\label{sub:inh-types}
+\vspace{1ex}
+\noindent\textbf{Topic: Types of Inheritance}\par
+\vspace{2ex}
+\noindent Notes: \dotfill
+\begin{itemize}
+    \item Single Inheritance – Supported
+    \item Multilevel Inheritance – Supported
+    \item Hierarchical Inheritance – Supported
+    \item Multiple Inheritance – Not Supported (use Interfaces)
+    \item Hybrid Inheritance – Not Directly Supported (can be achieved using Interfaces)
+\end{itemize}
+
+
+\subsubsection{Single Inheritance}\label{subsub:inh-single}
+\vspace{1ex}
+\noindent\textbf{Topic: Single Inheritance}\par
+\vspace{2ex}
+\noindent Notes: \dotfill
+\textbf{Single Inheritance:}  
+Single inheritance is a type of inheritance where a subclass inherits from only one parent (super) class. It allows the subclass to reuse the properties and methods of that single parent class.
+
+
+\subsubsection{Multilevel Inheritance}\label{subsub:inh-multilevel}
+\vspace{1ex}
+\noindent\textbf{Topic: Multilevel Inheritance}\par
+\vspace{2ex}
+\noindent Notes: \dotfill
+\textbf{Multilevel Inheritance:}  
+Multilevel inheritance is a type of inheritance where a class is derived from a subclass, making a chain of inheritance. In other words, a class inherits from a subclass which in turn inherits from another class.
+
+\textbf{Real-life examples:}  
+- \textit{Animal} → \textit{Mammal} → \textit{Dog} (Dog inherits from Mammal, Mammal inherits from Animal)  
+- \textit{Vehicle} → \textit{Car} → \textit{ElectricCar}  
+- \textit{Employee} → \textit{Manager} → \textit{SeniorManager}
+
+
+
+\subsubsection{Hierarchical Inheritance}\label{subsub:inh-hierarchical}
+\vspace{1ex}
+\noindent\textbf{Topic: Hierarchical Inheritance}\par
+\vspace{2ex}
+\noindent Notes: \dotfill
+\textbf{Hierarchical Inheritance:}  
+Hierarchical inheritance is a type of inheritance where multiple subclasses inherit from a single parent (super) class. It allows different classes to share common properties and methods from the same parent.
+
+\textbf{Real-life examples:}  
+- \textit{Vehicle} → \textit{Car}, \textit{Bike}, \textit{Bus} (all inherit from Vehicle)  
+- \textit{Employee} → \textit{Manager}, \textit{Engineer}, \textit{Intern}  
+- \textit{Animal} → \textit{Dog}, \textit{Cat}, \textit{Bird}
+
+
+\subsubsection{Multiple Inheritance (via Interface)}\label{subsub:inh-multiple}
+\vspace{1ex}
+\noindent\textbf{Topic: Multiple Inheritance (via Interface)}\par
+\vspace{2ex}
+\noindent Notes: \dotfill
+\textbf{Multiple Inheritance (via Interface):}  
+Multiple inheritance is a concept where a class can inherit from more than one parent class. Java does not support multiple inheritance with classes directly to avoid ambiguity, but it can be achieved using interfaces. A class can implement multiple interfaces, thereby acquiring behaviors from all of them.
+
+\textbf{Real-life examples:}  
+- A \textit{Smartphone} implements both \textit{Camera} and \textit{Phone} interfaces.  
+- A \textit{FlyingCar} implements both \textit{Car} and \textit{Aircraft} interfaces.  
+- A \textit{TeacherAssistant} implements both \textit{Teacher} and \textit{Student} interfaces.
+
+
+
+\subsubsection{Hybrid Inheritance}\label{subsub:inh-hybrid}
+\vspace{1ex}
+\noindent\textbf{Topic: Hybrid Inheritance}\par
+\vspace{2ex}
+\noindent Notes: \dotfill
+\textbf{Hybrid Inheritance:}  
+Hybrid inheritance is a combination of two or more types of inheritance (single, multilevel, hierarchical, or multiple). Java does not support hybrid inheritance with classes directly but it can be achieved using interfaces along with classes.
+
+\textbf{Real-life examples:}  
+- A \textit{FlyingCar} class inherits from \textit{Car} (single) and implements \textit{Aircraft} interface (multiple).  
+- A \textit{SmartDevice} inherits from \textit{Device} (single) and implements \textit{Camera} and \textit{MusicPlayer} interfaces (multiple).  
+- A \textit{ManagerAssistant} inherits from \textit{Employee} (single) and implements \textit{Trainer} and \textit{Mentor} interfaces (multiple).
+
+
+
+
+
+
+\textbf{Java Example: Types of Inheritance}
+
+\begin{lstlisting}[language=Java]
+// ----------------------
+// Single & Multilevel & Hierarchical Inheritance
+// ----------------------
+class A { void showA() { System.out.println("A"); } }
+class B extends A { void showB() { System.out.println("B"); } } // Single + Multilevel
+class C extends B { void showC() { System.out.println("C"); } } // Multilevel
+
+class D extends A { void showD() { System.out.println("D"); } } // Hierarchical (B and D inherit A)
+
+// ----------------------
+// Multiple Inheritance via Interface
+// ----------------------
+interface X { void x(); }
+interface Y { void y(); }
+class M implements X, Y { 
+    public void x() { System.out.println("X"); } 
+    public void y() { System.out.println("Y"); } 
+}
+
+// ----------------------
+// Hybrid Inheritance
+// ----------------------
+interface P { void p(); }
+class H extends B implements P { 
+    public void p() { System.out.println("P"); } 
+}
+
+// ----------------------
+// Main Class
+// ----------------------
+public class Main {
+    public static void main(String[] args) {
+        // Single Inheritance
+        B b = new B(); 
+        b.showA(); 
+        b.showB();
+
+        // Multilevel Inheritance
+        C c = new C(); 
+        c.showA(); c.showB(); c.showC();
+
+        // Hierarchical Inheritance
+        D d = new D(); 
+        d.showA(); d.showD();
+
+        // Multiple Inheritance via Interface
+        M m = new M(); 
+        m.x(); m.y();
+
+        // Hybrid Inheritance
+        H h = new H(); 
+        h.showA(); h.showB(); h.p();
+    }
+}
+\end{lstlisting}
+
+
+
+
+
+
+
+
+
+\subsection{Method Overriding}\label{sub:inh-overriding}
+\vspace{1ex}
+\noindent\textbf{Topic: Method Overriding}\par
+\vspace{2ex}
+\noindent Notes: \dotfill
+\textbf{Method Overriding:}  
+Method overriding occurs when a subclass provides a specific implementation of a method that is already defined in its parent (super) class. The method in the subclass must have the same name, return type, and parameters as the method in the parent class.
+
+\textbf{Why used (Real-life in software development):}  
+- To provide specialized behavior for a subclass while reusing the general behavior of the parent class.  
+- To achieve runtime polymorphism, allowing a single interface to work with different underlying forms.  
+- For example, in a payment system, a \textit{Payment} class may have a method \texttt{process()}. Subclasses like \textit{CreditCardPayment} and \textit{PayPalPayment} override \texttt{process()} to handle payment differently depending on the type, making the software flexible and extensible.
+
+
+
+\subsection{Runtime Polymorphism}\label{sub:inh-runtimepoly}
+\vspace{1ex}
+\noindent\textbf{Topic: Runtime Polymorphism}\par
+\vspace{2ex}
+\noindent Notes: \dotfill
+\textbf{Runtime Polymorphism:}  
+Runtime polymorphism, also called dynamic method dispatch, occurs when a call to an overridden method is resolved at runtime rather than compile time. It allows a parent class reference to refer to a child class object, and the child’s method is executed.
+
+\textbf{How it happens:}  
+- Using inheritance and method overriding.  
+- Parent class reference points to a child class object.  
+- JVM determines at runtime which overridden method to call.
+
+\textbf{Why necessary:}  
+- Provides flexibility and scalability in code.  
+- Supports dynamic behavior changes at runtime.  
+- Essential for implementing polymorphic behavior in software (e.g., different payment methods, different shapes, etc.).
+
+\textbf{Java Example:}
+
+\begin{lstlisting}[language=Java]
+// Parent class
+class Animal {
+    void sound() {
+        System.out.println("Animal makes sound");
+    }
+}
+
+// Child class
+class Dog extends Animal {
+    void sound() {
+        System.out.println("Dog barks");
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Animal a;       // Parent reference
+        a = new Dog();  // Child object
+        a.sound();      // Runtime polymorphism: Dog's sound() called
+    }
+}
+\end{lstlisting}
+
+
+
+
+\subsection{Constructor Inheritance}\label{sub:inh-ctorinher}
+\vspace{1ex}
+\noindent\textbf{Topic: Constructor Inheritance}\par
+\vspace{2ex}
+\noindent Notes: \dotfill
+\textbf{Constructor Inheritance:}  
+Constructor inheritance refers to the ability of a subclass to call a constructor of its parent (super) class using the \texttt{super()} keyword. Constructors themselves are not inherited, but the subclass can invoke the parent’s constructor to initialize inherited fields.
+
+\textbf{Why used in software development:}  
+- To reuse and initialize common properties of the parent class without rewriting code.  
+- To maintain consistency and proper setup of objects in class hierarchies.  
+- Helps in reducing redundancy when creating complex systems with multiple related classes (e.g., initializing shared attributes in Employee subclasses like Manager, Engineer, etc.).
+
+
+
+\subsection{Constructor Chaining}\label{sub:inh-ctorchain}
+\vspace{1ex}
+\noindent\textbf{Topic: Constructor Chaining}\par
+\vspace{2ex}
+\noindent Notes: \dotfill
+\textbf{Constructor Chaining:}  
+Constructor chaining is the process of calling one constructor from another constructor within the same class or from the parent class using \texttt{this()} or \texttt{super()}. It ensures that object initialization happens in a proper sequence.
+
+\textbf{Why used in software development:}  
+- To avoid code duplication by reusing constructors.  
+- To ensure proper initialization of objects with multiple constructors.  
+- Useful in complex systems where subclasses need to initialize inherited fields along with their own fields efficiently.
+
+
+
+\subsubsection{\texttt{super()}}\label{subsub:inh-supercall}
+\vspace{1ex}
+\noindent\textbf{Topic: \texttt{super()}}\par
+\vspace{2ex}
+\noindent Notes: \dotfill
+\textbf{\texttt{super()} keyword:}  
+The \texttt{super()} keyword is used in a subclass to call the constructor of its parent (super) class. It must be the first statement in the subclass constructor.
+
+\textbf{Why used:}  
+- To initialize inherited fields of the parent class.  
+- To reuse the constructor logic of the parent class and avoid code duplication.  
+- Ensures proper object initialization when working with inheritance hierarchies.
+
+\textbf{How it works:}  
+When a subclass constructor is called, \texttt{super()} invokes the parent class constructor first. This guarantees that the parent class part of the object is initialized before the subclass adds its own initialization.
+
+
+\subsubsection{\texttt{this()}}\label{subsub:inh-thiscall}
+\vspace{1ex}
+\noindent\textbf{Topic: \texttt{this()}}\par
+\vspace{2ex}
+\noindent Notes: \dotfill
+\textbf{\texttt{this()} keyword:}  
+The \texttt{this()} keyword is used to call another constructor of the same class. It helps in reusing constructor code and avoiding duplication.
+
+\textbf{Why used:}  
+- To chain constructors within the same class.  
+- To provide multiple ways to initialize an object efficiently.  
+- Ensures consistent object initialization without repeating code.
+
+\textbf{How it works:}  
+When a constructor uses \texttt{this()}, it invokes another constructor of the same class, executing its logic before continuing with the current constructor.
+
+
+
+\subsection{\texttt{super} keyword}\label{sub:inh-super}
+\vspace{1ex}
+\noindent\textbf{Topic: \texttt{super} keyword}\par
+\vspace{2ex}
+\noindent Notes: \dotfill
+\textbf{\texttt{super} keyword:}  
+The \texttt{super} keyword is used to refer to the parent (super) class members—variables, methods, and constructors. It allows a subclass to access inherited members that may be hidden or overridden.
+
+\textbf{Why used:}  
+- To access parent class fields when they are hidden by subclass fields.  
+- To call parent class methods that are overridden in the subclass.  
+- To invoke parent class constructors (with \texttt{super()}) for proper initialization.
+
+\textbf{How it works:}  
+When a subclass uses \texttt{super.variable} or \texttt{super.method()}, it directly accesses the member of the parent class, bypassing the subclass version if it exists.
+
+
+\subsubsection{super with variables}\label{subsub:inh-super-vars}
+\vspace{1ex}
+\noindent\textbf{Topic: super with variables}\par
+\vspace{2ex}
+\noindent Notes: \dotfill
+
+\subsubsection{super with methods}\label{subsub:inh-super-methods}
+\vspace{1ex}
+\noindent\textbf{Topic: super with methods}\par
+\vspace{2ex}
+\noindent Notes: \dotfill
+
+\subsubsection{super with constructor}\label{subsub:inh-super-ctor}
+\vspace{1ex}
+\noindent\textbf{Topic: super with constructor}\par
+\vspace{2ex}
+\noindent Notes: \dotfill
+
+
+
+
+
+
+\textbf{Java Example: Constructor Inheritance, Chaining, and Super Keyword}
+
+\begin{lstlisting}[language=Java]
+// Parent class
+class P {
+    int x = 10;
+    P() { System.out.println("Parent Constructor"); }
+    void show() { System.out.println("Parent x = " + x); }
+}
+
+// Child class
+class C extends P {
+    int x = 20;
+
+    // Constructor chaining using this()
+    C() {
+        this(50); // calls parameterized constructor of same class
+        System.out.println("Child Default Constructor");
+    }
+
+    // Constructor with parameter (uses super() for constructor inheritance)
+    C(int val) {
+        super(); // calls parent constructor
+        System.out.println("Child Param Constructor, val = " + val);
+    }
+
+    void show() {
+        super.show();               // super with method
+        System.out.println("Child x = " + x); // super with variable not used here, only subclass
+    }
+
+    void displaySuperVar() {
+        System.out.println("Super x = " + super.x); // super with variable
+    }
+}
+
+// Main class
+public class Main {
+    public static void main(String[] args) {
+        // Constructor Inheritance & Chaining
+        C c1 = new C(); // calls default -> this() -> super()
+        
+        // Method and variable usage
+        c1.show();       // super with method
+        c1.displaySuperVar(); // super with variable
+    }
+}
+\end{lstlisting}
+
+
+
+
+
+
+
+
+
+\subsection{Final Keyword in Inheritance}\label{sub:inh-final}
+\vspace{1ex}
+\noindent\textbf{Topic: Final Keyword in Inheritance}\par
+\vspace{2ex}
+\noindent Notes: \dotfill
+\textbf{Final Keyword in Inheritance:}  
+The \texttt{final} keyword in Java is used to restrict the inheritance of classes, methods, or variables.  
+
+\textbf{Why used in software development:}  
+- To prevent a class from being subclassed (final class).  
+- To prevent a method from being overridden (final method), ensuring consistent behavior.  
+- To make variables constants (final variable) so their value cannot change.  
+- Helps in writing secure, reliable, and predictable code by avoiding accidental modification or extension.
+
+\textbf{How it works:}  
+- **Final Class:** Cannot be extended by any subclass.  
+- **Final Method:** Cannot be overridden by subclasses.  
+- **Final Variable:** Must be initialized once and cannot be changed afterward.  
+- The compiler enforces these restrictions at compile-time, preventing inheritance or modification that violates final rules.
+
+
+
+
+\subsubsection{final class}\label{subsub:inh-finalclass}
+\vspace{1ex}
+\noindent\textbf{Topic: final class}\par
+\vspace{2ex}
+\noindent Notes: \dotfill
+\textbf{Final Class:}  
+A \texttt{final class} is a class that cannot be extended (subclassed). No other class can inherit from a final class.
+
+\textbf{Why used:}  
+- To prevent modification of the class through inheritance.  
+- Ensures security and reliability by keeping the class behavior fixed.  
+- Commonly used for utility or immutable classes in software development.
+
+
+\subsubsection{final method}\label{subsub:inh-finalmethod}
+\vspace{1ex}
+\noindent\textbf{Topic: final method}\par
+\vspace{2ex}
+\noindent Notes: \dotfill
+\textbf{Final Method:}  
+A \texttt{final method} is a method that cannot be overridden by any subclass. Its implementation remains fixed.
+
+\textbf{Why used:}  
+- To prevent subclasses from changing the behavior of critical methods.  
+- Ensures consistent functionality across class hierarchies.  
+- Commonly used for utility methods or core logic in software development to avoid accidental modification.
+
+
+
+
+
+\textbf{Java Example: Final Class and Final Method}
+
+\begin{lstlisting}[language=Java]
+// --------- Final Class Example ---------
+final class FClass {          // final class cannot be extended
+    void display() {
+        System.out.println("Final Class Method");
+    }
+}
+
+// Uncommenting the below will cause a compile-time error
+// class SubClass extends FClass { }
+
+// --------- Final Method Example ---------
+class Parent {
+    final void show() {        // final method cannot be overridden
+        System.out.println("Final Method in Parent");
+    }
+}
+
+class Child extends Parent {
+    // Uncommenting the below will cause a compile-time error
+    // void show() { System.out.println("Trying to override"); }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        // Final Class usage
+        FClass f = new FClass();
+        f.display();
+
+        // Final Method usage
+        Child c = new Child();
+        c.show();
+    }
+}
+\end{lstlisting}
+
+
+
+
+
+
+\subsection{Upcasting}\label{sub:inh-upcast}
+\vspace{1ex}
+\noindent\textbf{Topic: Upcasting}\par
+\vspace{2ex}
+\noindent Notes: \dotfill
+\textbf{Upcasting:}  
+Upcasting is the process of converting a subclass (child) reference to a superclass (parent) reference. In Java, this is done automatically (implicit) and is safe because the subclass object is always also an instance of the parent class.
+
+\textbf{How Java handles it:}  
+- The compiler allows a subclass object to be assigned to a parent class reference.  
+- Only the parent class members are accessible through the parent reference (overridden methods are dynamically dispatched at runtime).
+
+\textbf{Use case:}  
+- Enables **polymorphism**: one parent reference can point to multiple child objects.  
+- Simplifies code by handling objects generically (e.g., processing different types of payment, shapes, or animals via a common parent class).  
+- Common in collections or frameworks where the exact subclass type may vary at runtime.
+
+
+
+\subsection{Downcasting}\label{sub:inh-downcast}
+\vspace{1ex}
+\noindent\textbf{Topic: Downcasting}\par
+\vspace{2ex}
+\noindent Notes: \dotfill
+\textbf{Downcasting:}  
+Downcasting is the process of converting a superclass (parent) reference back to a subclass (child) reference. In Java, this must be done explicitly using type casting because it can be unsafe if the object is not actually of the subclass type.
+
+\textbf{How Java handles it:}  
+- Requires explicit cast: `(Child) parentRef`.  
+- JVM checks the object type at runtime and throws a \texttt{ClassCastException} if the object is not compatible.  
+- Overridden methods still follow runtime polymorphism rules.
+
+\textbf{Use case:}  
+- Allows access to subclass-specific methods or fields not available in the parent class.  
+- Common when working with collections of parent type objects where actual objects are of different subclasses.  
+- Example: A list of `Animal` objects where some are `Dog` and some are `Cat`; downcast allows calling `Dog`-specific methods.
+
+
+
+
+
+
+\textbf{Java Example: Upcasting and Downcasting with Accessible Methods}
+
+\begin{lstlisting}[language=Java]
+// Parent class
+class Animal {
+    void eat() { System.out.println("Animal eats"); }
+    void sound() { System.out.println("Animal makes sound"); }
+}
+
+// Child class
+class Dog extends Animal {
+    void sound() { System.out.println("Dog barks"); } // overridden
+    void fetch() { System.out.println("Dog fetches ball"); } // only in Dog
+}
+
+public class Main {
+    public static void main(String[] args) {
+        // ----------------------
+        // Upcasting: Child -> Parent
+        // ----------------------
+        Animal a = new Dog(); // Upcasting
+        a.eat();   // Accessible (Parent method)
+        a.sound(); // Accessible (overridden method in Child is called at runtime)
+        // a.fetch(); // Not accessible (Child-specific method not in Parent)
+
+        // ----------------------
+        // Downcasting: Parent -> Child
+        // ----------------------
+        Dog d = (Dog) a; // Downcasting
+        d.eat();   // Accessible (inherited from Parent)
+        d.sound(); // Accessible (overridden in Child)
+        d.fetch(); // Accessible (Child-specific method)
+    }
+}
+\end{lstlisting}
+
+
+
+
+
+
+
+\clearpage
+
+% 3 Polymorphism
+\section{Polymorphism}\label{sec:polymorphism}
+\vspace{1ex}
+\noindent\textbf{Topic: Polymorphism}\par
+\vspace{2ex}
+\noindent Notes: \dotfill
+\textbf{Polymorphism:}  
+Polymorphism is the ability of an object to take many forms. In Java, it allows a single interface (method or reference) to represent different underlying forms (objects).
+
+\textbf{Use in software development:}  
+- Enables **code flexibility**: one method or reference can work with multiple object types.  
+- Supports **runtime behavior changes** using method overriding (dynamic polymorphism).  
+- Reduces code duplication by allowing **generic handling** of different object types.  
+- Example use cases:  
+  - Payment systems handling CreditCard, PayPal, and BankTransfer through a single `Payment` reference.  
+  - Shape drawing programs where `draw()` works for Circle, Rectangle, Triangle objects via a common `Shape` class.
+\textbf{Types of Polymorphism:}  
+1. Compile-time Polymorphism (Static Polymorphism)  
+2. Runtime Polymorphism (Dynamic Polymorphism)
+
+
+\subsection{Compile-Time Polymorphism}\label{sub:poly-compile}
+\vspace{1ex}
+\noindent\textbf{Topic: Compile-Time Polymorphism}\par
+\vspace{2ex}
+\noindent Notes: \dotfill
+\textbf{Compile-Time Polymorphism:}  
+Compile-time polymorphism, also called **static polymorphism**, occurs when the method to be executed is determined at compile time. It is achieved through **method overloading** and **operator overloading** (Java supports only method overloading).
+
+\textbf{How it works:}  
+- The compiler decides which method to call based on **method name, number of parameters, or parameter types**.  
+- The decision is made before the program runs (compile time), not at runtime.
+
+\textbf{Types:}  
+1. Method Overloading  
+2. Constructor Overloading
+
+
+
+\subsubsection{Method Overloading}\label{subsub:poly-methodoverload}
+\vspace{1ex}
+\noindent\textbf{Topic: Method Overloading}\par
+\vspace{2ex}
+\noindent Notes: \dotfill
+\textbf{Method Overloading:}  
+Method overloading is a feature in Java where multiple methods in the same class have the same name but different parameters (number, type, or order).
+
+\textbf{How it works:}  
+- The compiler determines which method to call based on the **method signature** at compile time.  
+- This is a form of **compile-time polymorphism**.
+
+\textbf{Why needed in software development:}  
+- Simplifies code readability by using the same method name for similar operations.  
+- Avoids creating multiple method names for similar tasks.  
+- Example use: a `print()` method that can accept `int`, `String`, or `double` arguments.
+
+
+
+\subsubsection{Constructor Overloading}\label{subsub:poly-ctoroverload}
+\vspace{1ex}
+\noindent\textbf{Topic: Constructor Overloading}\par
+\vspace{2ex}
+\noindent Notes: \dotfill
+\textbf{Constructor Overloading:}  
+Constructor overloading occurs when a class has multiple constructors with the same name but different parameters (number, type, or order).
+
+\textbf{How it works:}  
+- The compiler determines which constructor to call based on the **arguments passed** during object creation.  
+- This is another form of **compile-time polymorphism**.
+
+\textbf{Why needed in software development:}  
+- Provides multiple ways to initialize objects depending on available data.  
+- Increases flexibility and code reusability.  
+- Example use: creating a `Book` object with only title, or title and author, or title, author, and price.
+
+
+\subsection{Runtime Polymorphism}\label{sub:poly-runtime}
+\vspace{1ex}
+\noindent\textbf{Topic: Runtime Polymorphism}\par
+\vspace{2ex}
+\noindent Notes: \dotfill
+\textbf{Runtime Polymorphism:}  
+Runtime polymorphism, also called **dynamic polymorphism**, occurs when the method to be executed is determined at **runtime** rather than compile time. It is achieved through **method overriding**.
+
+\textbf{How it works:}  
+- A parent class reference points to a child class object.  
+- The JVM determines at runtime which overridden method to execute based on the actual object type.  
+- Supports **dynamic method dispatch**, enabling flexible behavior.
+
+\textbf{Types:}  
+1. Method Overriding  
+2. Interface Implementation (a form of runtime polymorphism)
+
+
+\subsubsection{Method Overriding}\label{subsub:poly-methodoverride}
+\vspace{1ex}
+\noindent\textbf{Topic: Method Overriding}\par
+\vspace{2ex}
+\noindent Notes: \dotfill
+\textbf{Method Overriding:}  
+Method overriding occurs when a subclass provides its own implementation of a method that is already defined in its parent class. The method in the child class must have the **same name, return type, and parameters** as the parent method.
+
+\textbf{How it works:}  
+- The method call is resolved at **runtime** based on the actual object type.  
+- Allows the subclass to provide **specific behavior** while retaining a common interface.
+
+\textbf{Why needed in software development:}  
+- Enables **runtime polymorphism**, making code flexible and reusable.  
+- Allows different behaviors for different subclasses while using a **common parent reference**.  
+- Common use: GUI frameworks (e.g., `draw()` method for different shapes), payment processing (different `processPayment()` for CreditCard, PayPal, BankTransfer).
+
+
+
+\subsection{Dynamic Method Dispatch}\label{sub:poly-dmd}
+\vspace{1ex}
+\noindent\textbf{Topic: Dynamic Method Dispatch}\par
+\vspace{2ex}
+\noindent Notes: \dotfill
+\textbf{Dynamic Method Dispatch:}  
+Dynamic Method Dispatch (DMD) is the mechanism by which a call to an **overridden method** is resolved at **runtime** rather than at compile time. It enables **runtime polymorphism** in Java.
+
+\textbf{How it works in Java:}  
+- A **parent class reference** points to a **child class object**.  
+- When an overridden method is called using the parent reference, the JVM determines at **runtime** which version of the method (parent or child) to execute.  
+- This process is called **dynamic method dispatch**.  
+- Only overridden methods are dynamically dispatched; **non-overridden methods** are resolved at compile time.
+
+\textbf{Use case:}  
+- Enables flexible and extensible code using **common interfaces or parent references**.  
+- Example scenarios:  
+  - GUI frameworks: `Shape s = new Circle(); s.draw();` calls `Circle`’s `draw()` at runtime.  
+  - Payment systems: `Payment p = new CreditCardPayment(); p.process();` executes the specific `process()` method of `CreditCardPayment`.  
+  - Collections or APIs where objects of different subclasses are handled via a common parent type.
+
+
+\subsection{Covariant Return Types}\label{sub:poly-covariant}
+\vspace{1ex}
+\noindent\textbf{Topic: Covariant Return Types}\par
+\vspace{2ex}
+\noindent Notes: \dotfill
+\textbf{Covariant Return Types:}  
+Covariant return type allows an overriding method in a subclass to return a **more specific type** (subclass) than the return type declared in the parent class method.
+
+\textbf{How it works:}  
+- The return type of the overridden method in the child class must be a **subclass** of the parent method’s return type.  
+- This is checked at **compile time**.  
+- Enables **type-safe overriding** while maintaining polymorphism.
+
+\textbf{Use case:}  
+- Allows methods to return **more specific objects** in subclasses for better type handling.  
+- Example scenarios:  
+  - Factory methods returning subclass objects.  
+  - Fluent APIs where methods return the actual subclass type for chaining calls.
+
+
+\subsection{Operator Overloading (Not supported except \texttt{+} for Strings)}\label{sub:poly-operator}
+\vspace{1ex}
+\noindent\textbf{Topic: Operator Overloading}\par
+\vspace{2ex}
+\noindent Notes: \dotfill
+\textbf{Operator Overloading:}  
+Operator overloading allows an operator to behave differently based on the operands’ types.  
+
+\textbf{Java specifics:}  
+- Java **does not support custom operator overloading**.  
+- Only the `+` operator is overloaded for **String concatenation**.  
+  - Example: `"Hello " + "World"` results in `"Hello World"`.
+
+\textbf{Why not generally used in Java:}  
+- Prevents complexity and ambiguity in code.  
+- Ensures **code readability and maintainability** in large-scale software.
+
+
+
+
+
+
+
+
+\textbf{Java Example: Polymorphism Topics}
+
+\begin{lstlisting}[language=Java]
+// ----------------- Compile-Time Polymorphism -----------------
+class Calc {
+    // Method Overloading
+    int add(int a, int b) { return a+b; }
+    double add(double a, double b) { return a+b; }
+
+    // Constructor Overloading
+    Calc() { System.out.println("Default Calc"); }
+    Calc(int x) { System.out.println("Calc with x = " + x); }
+}
+
+// ----------------- Runtime Polymorphism -----------------
+class A {
+    A show() { System.out.println("Parent show"); return this; } // Covariant Return Type
+    void run() { System.out.println("Parent run"); }
+}
+
+class B extends A {
+    B show() { System.out.println("Child show"); return this; } // Overriding + Covariant Return
+    void run() { System.out.println("Child run"); } // Method Overriding
+}
+
+public class Main {
+    public static void main(String[] args) {
+        // Compile-Time Polymorphism
+        Calc c1 = new Calc();      // Default constructor
+        Calc c2 = new Calc(5);     // Parameterized constructor
+        System.out.println(c1.add(2,3));       // Method overloading int
+        System.out.println(c1.add(2.5,3.5));   // Method overloading double
+
+        // Runtime Polymorphism + Dynamic Method Dispatch + Method Overriding + Covariant Return
+        A obj = new B();  // Upcasting
+        obj.run();        // Calls Child run() - overridden
+        obj.show();       // Calls Child show() - covariant return
+
+        // Operator Overloading (only + for String)
+        String s = "Hello " + "World";  
+        System.out.println(s);
+    }
+}
+\end{lstlisting}
+
+
+
+
+
+
+
+
+\clearpage
+
+% 4 Abstraction
+\section{Abstraction}\label{sec:abstraction}
+\vspace{1ex}
+\noindent\textbf{Topic: Abstraction}\par
+\vspace{2ex}
+\noindent Notes: \dotfill
+\textbf{Topic: Abstraction}
+
+Abstraction means showing only the essential features of an object while hiding unnecessary internal details. It focuses on \textit{what} an object does rather than \textit{how} it does it.
+
+\textbf{How it works:}
+\begin{itemize}
+    \item Java achieves abstraction using \textbf{abstract classes} and \textbf{interfaces}.
+    \item They contain abstract methods (methods without a body) that subclasses must implement.
+    \item This separates the definition of behavior from its implementation.
+\end{itemize}
+
+\textbf{Why it is used:}
+\begin{itemize}
+    \item Reduces complexity by hiding internal mechanisms.
+    \item Increases security by exposing only necessary operations.
+    \item Makes code easier to maintain and modify.
+    \item Helps design scalable systems by defining clear contracts through interfaces.
+\end{itemize}
+
+
+
+\subsection{Abstract Class}\label{sub:abs-abstractclass}
+\vspace{1ex}
+\noindent\textbf{Topic: Abstract Class}\par
+\vspace{2ex}
+\noindent Notes: \dotfill
+\textbf{Topic: Abstract Class}
+
+An abstract class is a partially implemented class that cannot be instantiated.  
+It allows common structure + forces subclasses to implement required methods.
+
+\textbf{How it works:}
+\begin{itemize}
+    \item Declared using \texttt{abstract} keyword.
+    \item May contain both abstract and concrete methods.
+    \item Subclasses must implement all abstract methods.
+    \item Supports constructors, fields, and normal methods.
+\end{itemize}
+
+\textbf{Java Example: Abstract Class}
+
+\begin{lstlisting}[language=Java]
+abstract class A {
+    void x() { System.out.println("A-x"); } // concrete method
+    abstract void y(); // abstract method
+}
+
+class B extends A {
+    void y() { System.out.println("B-y"); } // implementing abstract method
+}
+
+public class Main {
+    public static void main(String[] args) {
+        A obj = new B(); // upcasting
+        obj.x();
+        obj.y();
+    }
+}
+\end{lstlisting}
+
+
+
+
+\subsection{Abstract Methods}\label{sub:abs-abstractmethod}
+\vspace{1ex}
+\noindent\textbf{Topic: Abstract Methods}\par
+\vspace{2ex}
+\noindent Notes: \dotfill
+\textbf{Topic: Abstract Methods}
+
+An abstract method is a method declared without a body.  
+It only provides the method signature, and the subclass must implement it.
+
+\textbf{How it works:}
+\begin{itemize}
+    \item Declared using the \texttt{abstract} keyword.
+    \item Can only exist inside an abstract class.
+    \item Forces child classes to provide the method's implementation.
+    \item Supports runtime polymorphism when accessed via parent reference.
+\end{itemize}
+
+\textbf{Java Example: Abstract Method}
+
+\begin{lstlisting}[language=Java]
+abstract class A {
+    abstract void show(); // abstract method
+}
+
+class B extends A {
+    void show() { System.out.println("B-show"); } // implementation
+}
+
+public class Main {
+    public static void main(String[] args) {
+        A obj = new B(); // upcasting
+        obj.show();      // calls implemented method
+    }
+}
+\end{lstlisting}
+
+
+
+\subsection{Partial Abstraction}\label{sub:abs-partial}
+\vspace{1ex}
+\noindent\textbf{Topic: Partial Abstraction}\par
+\vspace{2ex}
+\noindent Notes: \dotfill
+\textbf{Topic: Partial Abstraction}
+
+Partial Abstraction means a class is partially abstract—some methods are abstract while others have full implementation.  
+This is achieved using **abstract classes** in Java.
+
+\textbf{How it works:}
+\begin{itemize}
+    \item An abstract class may contain both abstract and non-abstract methods.
+    \item The abstract methods enforce rules for subclasses.
+    \item The concrete methods provide shared/common behavior.
+\end{itemize}
+
+\textbf{Why it's used:}
+\begin{itemize}
+    \item To give a base structure but still allow flexibility.
+    \item To enforce some behaviours but not all.
+    \item To reuse partial implementation and reduce code duplication.
+\end{itemize}
+
+\textbf{Java Example: Partial Abstraction}
+
+\begin{lstlisting}[language=Java]
+abstract class A {
+    abstract void x();           // must be implemented
+    void y() { System.out.println("A-y"); } // concrete
+}
+
+class B extends A {
+    void x() { System.out.println("B-x"); } // required implementation
+}
+
+public class Main {
+    public static void main(String[] args) {
+        A obj = new B();
+        obj.x();  // implemented in B
+        obj.y();  // inherited from A
+    }
+}
+\end{lstlisting}
+
+
+
+
+\subsection{Interfaces}\label{sub:abs-interface}
+\vspace{1ex}
+\noindent\textbf{Topic: Interfaces}\par
+\vspace{2ex}
+\noindent Notes: \dotfill
+\textbf{What is an Interface?}\\[1ex]
+An \textbf{interface} in Java is a fully abstract contract that contains only method signatures and constants. 
+Any class that implements an interface must provide implementations for all of its methods.
+
+\vspace{2ex}
+
+\textbf{Why Interfaces Are Used?}
+\begin{itemize}
+    \item To define a common standard or contract.
+    \item To support multiple inheritance (which classes cannot do directly).
+    \item To achieve 100\% abstraction (before Java~8).
+    \item To separate ``what to do'' from ``how to do it''.
+    \item To make systems flexible and loosely coupled.
+\end{itemize}
+
+\vspace{2ex}
+
+\textbf{Why Interfaces Are Needed When Abstract Classes Already Exist?}
+\begin{itemize}
+    \item Abstract classes allow \textbf{partial abstraction}, but interfaces provide \textbf{full abstraction}.
+    \item A class can extend only one abstract class, but it can implement \textbf{multiple interfaces}.
+    \item Interfaces define \textbf{rules only}, while abstract classes define \textbf{rules + shared behavior}.
+    \item Interfaces solve the limitation of single inheritance.
+\end{itemize}
+
+\vspace{2ex}
+
+\textbf{How Interfaces Work?}
+\begin{itemize}
+    \item A class uses the keyword \texttt{implements} to adopt an interface.
+    \item The class must override all abstract methods of the interface.
+    \item Interfaces define \textbf{what} must be done, not \textbf{how} it is done.
+\end{itemize}
+
+\vspace{2ex}
+
+\textbf{Real-Life Examples}
+\begin{itemize}
+    \item \textbf{USB Devices:} Keyboard, mouse, pendrive all follow the same USB interface.
+    \item \textbf{Payment Systems:} \texttt{Bkash}, \texttt{Nagad}, \texttt{VisaCard} all implement a common \texttt{Payment} interface.
+    \item \textbf{Database Drivers (JDBC):} MySQL, Oracle, PostgreSQL drivers implement the same database interfaces.
+    \item \textbf{Vehicle Example:} \texttt{start()} and \texttt{stop()} defined in a \texttt{Vehicle} interface and implemented differently by Car, Bike, etc.
+\end{itemize}
+
+
+
+
+
+\subsection{Default Methods in Interface}\label{sub:abs-default}
+\vspace{1ex}
+\noindent\textbf{Topic: Default Methods in Interface}\par
+\vspace{2ex}
+\noindent Notes: \dotfill
+\textbf{What Are Default Methods in an Interface?}\\[1ex]
+Default methods were introduced in Java~8 to allow interfaces to have method implementations.  
+They use the keyword \texttt{default} and provide a body inside the interface.
+
+\vspace{2ex}
+
+\textbf{How Default Methods Work?}
+\begin{itemize}
+    \item A method inside an interface can be defined using the \texttt{default} keyword.
+    \item Any class that implements the interface automatically inherits the default method.
+    \item The implementing class may:
+    \begin{itemize}
+        \item use the default method as it is, or
+        \item override the default method to provide a custom implementation.
+    \end{itemize}
+    \item Default methods help avoid breaking old code when new methods are added to an interface.
+\end{itemize}
+
+\vspace{2ex}
+
+\textbf{Why Default Methods Were Introduced?}
+\begin{itemize}
+    \item To support backward compatibility when adding new functionalities to interfaces.
+    \item To allow interfaces to evolve without forcing all implementing classes to update.
+    \item To provide shared/common behavior across multiple unrelated classes.
+\end{itemize}
+
+\vspace{2ex}
+
+\textbf{Real-Life Example}
+\begin{itemize}
+    \item In Java's \texttt{Iterable} interface, the method \texttt{forEach()} is a default method.
+    \item It gives all collections (ArrayList, HashSet, etc.) a ready-made iteration feature without modifying their classes.
+\end{itemize}
+
+
+\subsection{Static Methods in Interface}\label{sub:abs-staticmethod}
+\vspace{1ex}
+\noindent\textbf{Topic: Static Methods in Interface}\par
+\vspace{2ex}
+\noindent Notes: \dotfill
+\textbf{What Are Static Methods in an Interface?}\\[1ex]
+Static methods in an interface are methods declared with the \texttt{static} keyword.  
+They belong to the interface itself, not to the objects of implementing classes.
+
+\vspace{2ex}
+
+\textbf{How Static Methods Work?}
+\begin{itemize}
+    \item A static method inside an interface must have a method body.
+    \item It can be called using the interface name only (e.g., \texttt{InterfaceName.method()}).
+    \item Implementing classes \textbf{cannot} override static methods.
+    \item Static methods are not inherited by implementing classes.
+\end{itemize}
+
+\vspace{2ex}
+
+\textbf{Why Static Methods Are Used?}
+\begin{itemize}
+    \item To provide utility or helper functions related to the interface.
+    \item To keep common logic inside the interface instead of requiring separate utility classes.
+    \item To avoid object creation because static methods can be accessed directly.
+\end{itemize}
+
+\vspace{2ex}
+
+\textbf{Real-Life Example}
+\begin{itemize}
+    \item In many Java interfaces (like \texttt{Comparator}), static methods are used as helper functions.
+    \item For example, \texttt{Comparator.reverseOrder()} is a static method that returns a comparator with reversed sorting logic.
+\end{itemize}
+
+
+
+
+\subsection{Multiple Inheritance via Interface}\label{sub:abs-multinherit}
+\vspace{1ex}
+\noindent\textbf{Topic: Multiple Inheritance via Interface}\par
+\vspace{2ex}
+\noindent Notes: \dotfill
+\textbf{What is Multiple Inheritance via Interface?}\\[1ex]
+Multiple inheritance via interface means a class can implement multiple interfaces at the same time, thereby inheriting the abstract methods from all of them.  
+
+\vspace{2ex}
+
+\textbf{Why Supported by Interface and Not by Class Inheritance?}
+\begin{itemize}
+    \item Java does not allow multiple inheritance with classes to avoid the \textbf{diamond problem} (ambiguity when multiple parent classes have the same method).
+    \item Interfaces allow multiple inheritance because they only provide method signatures, so there is no ambiguity in implementation.
+    \item The implementing class must define all abstract methods, resolving any potential conflicts.
+\end{itemize}
+
+\vspace{2ex}
+
+\textbf{Real-Life Example}
+\begin{itemize}
+    \item Consider a \texttt{Printer} interface with \texttt{print()} method and a \texttt{Scanner} interface with \texttt{scan()} method.  
+    \item A class \texttt{AllInOneDevice} can implement both interfaces to provide printing and scanning functionality.  
+    \item This allows the device to behave like both a printer and a scanner without ambiguity.
+\end{itemize}
+
+
+
+
+\subsection{Functional Interface}\label{sub:abs-functional}
+\vspace{1ex}
+\noindent\textbf{Topic: Functional Interface}\par
+\vspace{2ex}
+\noindent Notes: \dotfill
+\textbf{What is a Functional Interface?}\\[1ex]
+A \textbf{functional interface} is an interface that contains exactly one abstract method.  
+It can have multiple default or static methods, but only one abstract method.  
+Functional interfaces are commonly used for \textbf{lambda expressions} in Java.
+
+\vspace{2ex}
+
+\textbf{Why It Is Used?}
+\begin{itemize}
+    \item To enable lambda expressions for concise and readable code.
+    \item To define a single action or behavior that can be passed around.
+    \item To support functional programming features in Java.
+\end{itemize}
+
+\vspace{2ex}
+
+\textbf{How It Works?}
+\begin{itemize}
+    \item Declared using the \texttt{@FunctionalInterface} annotation (optional but recommended).
+    \item The interface has exactly one abstract method.
+    \item Lambda expressions or method references can be used to provide the implementation of the abstract method.
+    \item Default and static methods do not count as abstract methods.
+\end{itemize}
+
+\vspace{2ex}
+
+\textbf{Real-Life Example:}  
+\begin{itemize}
+    \item The \texttt{Runnable} interface is a functional interface with a single abstract method \texttt{run()}.
+    \item It allows passing behavior (tasks) to threads without creating separate classes.
+\end{itemize}
+
+
+
+\subsection{Marker Interface}\label{sub:abs-marker}
+\vspace{1ex}
+\noindent\textbf{Topic: Marker Interface}\par
+\vspace{2ex}
+\noindent Notes: \dotfill
+\textbf{What is a Marker Interface?}\\[1ex]
+A \textbf{marker interface} is an interface that does not contain any methods or fields.  
+It is used to signal or mark a class as having a specific property or capability.
+
+\vspace{2ex}
+
+\textbf{Why It Is Used?}
+\begin{itemize}
+    \item To provide metadata or tagging for classes at runtime.
+    \item To indicate special behavior to the JVM or frameworks (e.g., serialization, cloning).
+    \item To enable conditional behavior in programs without adding methods.
+\end{itemize}
+
+\vspace{2ex}
+
+\textbf{How It Works?}
+\begin{itemize}
+    \item A class implements the marker interface to "mark" itself.
+    \item At runtime, the program checks if an object implements the marker interface using \texttt{instanceof}.
+    \item Based on the check, special behavior can be applied.
+\end{itemize}
+
+\vspace{2ex}
+
+\textbf{Real-Life Example:}
+\begin{itemize}
+    \item \texttt{Serializable} interface in Java is a marker interface.
+    \item A class implements \texttt{Serializable} to allow its objects to be serialized and deserialized.
+    \item \texttt{Cloneable} is another marker interface for objects that support cloning.
+\end{itemize}
+
+
+
+
+\textbf{Java Example: Interfaces Topics}
+
+\begin{lstlisting}[language=Java]
+// ---------------- Interfaces ----------------
+interface A {
+    void m();                       // abstract method
+    default void d() { System.out.println("A default"); } // default method
+    static void s() { System.out.println("A static"); }   // static method
+}
+
+// ---------------- Multiple Inheritance via Interface ----------------
+interface B { void n(); }
+
+class C implements A, B {  // Multiple inheritance via interface
+    public void m() { System.out.println("C-m"); }
+    public void n() { System.out.println("C-n"); }
+}
+
+// ---------------- Functional Interface ----------------
+@FunctionalInterface
+interface Func { void f(); }
+
+// ---------------- Marker Interface ----------------
+interface Mark {}  // No methods
+
+class Test implements Mark {}
+
+// ---------------- Difference: Abstract Class vs Interface ----------------
+abstract class Abs {
+    abstract void ab();
+    void concrete() { System.out.println("Abs concrete"); }
+}
+
+class ImplAbs extends Abs {
+    void ab() { System.out.println("ImplAbs ab"); }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        // Interfaces
+        C obj = new C();
+        obj.m(); obj.n(); obj.d(); A.s();
+
+        // Functional Interface
+        Func f = () -> System.out.println("Lambda Func");
+        f.f();
+
+        // Marker Interface
+        Test t = new Test();
+        if (t instanceof Mark) System.out.println("Marked object");
+
+        // Abstract Class vs Interface
+        ImplAbs ia = new ImplAbs();
+        ia.ab(); ia.concrete();
+    }
+}
+\end{lstlisting}
+
+
+
+
+
+
+\subsection{Difference: Abstract Class vs Interface}\label{sub:abs-diff}
+\vspace{1ex}
+\noindent\textbf{Topic: Difference: Abstract Class vs Interface}\par
+\vspace{2ex}
+\noindent Notes: \dotfill
+\textbf{Difference: Abstract Class vs Interface}\\[1ex]
+
+\textbf{Abstract Class:}
+\begin{itemize}
+    \item Can have both abstract and concrete (implemented) methods.
+    \item Can have instance variables.
+    \item Cannot be multiply inherited (a class can extend only one abstract class).
+    \item Can have constructors.
+    \item Access modifiers can be used freely for methods and variables.
+    \item Used when we want to share code among related classes and provide partial abstraction.
+\end{itemize}
+
+\textbf{Interface:}
+\begin{itemize}
+    \item Can have abstract methods, default methods, and static methods.
+    \item Variables are implicitly public, static, and final (constants).
+    \item Supports multiple inheritance (a class can implement multiple interfaces).
+    \item Cannot have constructors.
+    \item Methods are public by default.
+    \item Used to define a contract or capability that can be implemented by unrelated classes, providing full abstraction.
+\end{itemize}
+
+
+
+\clearpage
+
+% 5 Error Handling
+\section{Error Handling (Exception Handling)}\label{sec:error}
+\vspace{1ex}
+\noindent\textbf{Topic: Error Handling (Exception Handling)}\par
+\vspace{2ex}
+\noindent Notes: \dotfill
+\textbf{What is an Error?}\\[1ex]
+An \textbf{error} is an unexpected problem that occurs during the execution of a program, which may cause it to behave incorrectly or terminate abruptly.  
+Errors can be caused by coding mistakes, invalid inputs, system failures, or resource issues.
+
+\vspace{2ex}
+
+\textbf{Why It Is Important to Study?}
+\begin{itemize}
+    \item Helps in writing robust programs that can handle unexpected situations.
+    \item Prevents abrupt termination of programs, ensuring better user experience.
+    \item Makes debugging easier by understanding what types of errors can occur.
+    \item Enables recovery or alternative actions when problems happen.
+\end{itemize}
+
+\vspace{2ex}
+
+\textbf{Ways Java Handles Errors (Exceptions)}
+\begin{itemize}
+    \item \textbf{Try-Catch Block:} Wrap code that may cause exceptions in \texttt{try}, handle errors in \texttt{catch}.
+    \item \textbf{Finally Block:} Code inside \texttt{finally} always executes for cleanup, regardless of exceptions.
+    \item \textbf{Throw Keyword:} Used to explicitly throw an exception.
+    \item \textbf{Throws Keyword:} Declares exceptions a method might throw to inform callers.
+    \item \textbf{Custom Exceptions:} Programmers can define their own exception classes to handle specific errors.
+\end{itemize}
+
+
+
+\subsection{Exception Hierarchy}\label{sub:err-hierarchy}
+\vspace{1ex}
+\noindent\textbf{Topic: Exception Hierarchy}\par
+\vspace{2ex}
+\noindent Notes: \dotfill
+\textbf{What is Exception Hierarchy?}\\[1ex]
+Java organizes exceptions in a \textbf{hierarchical tree structure} with \texttt{Throwable} as the root class.  
+The hierarchy separates exceptions into categories and defines how they are related and handled.
+
+\vspace{2ex}
+
+\textbf{Key Branches of the Hierarchy:}
+\begin{itemize}
+    \item \texttt{Throwable}  
+    \begin{itemize}
+        \item \texttt{Error} – Serious problems that applications usually cannot handle (e.g., \texttt{OutOfMemoryError}).
+        \item \texttt{Exception} – Problems that applications can catch and handle.
+        \begin{itemize}
+            \item \texttt{Checked Exceptions} – Must be either caught or declared in method signature (e.g., \texttt{IOException}).
+            \item \texttt{Unchecked Exceptions} – Runtime exceptions that need not be declared or caught (e.g., \texttt{NullPointerException}, \texttt{ArithmeticException}).
+        \end{itemize}
+    \end{itemize}
+\end{itemize}
+
+\vspace{2ex}
+
+\textbf{When It Is Faced:}
+\begin{itemize}
+    \item When a method violates expected input or logic (e.g., dividing by zero, accessing invalid array index).
+    \item When the program interacts with external resources (files, databases, network) that may fail.
+    \item Runtime errors due to unexpected program states or bugs.
+    \item Helps Java decide which exceptions are \textit{checked} (must handle) vs \textit{unchecked} (can optionally handle).
+\end{itemize}
+
+
+
+
+\subsubsection{Throwable}\label{subsub:err-throwable}
+\vspace{1ex}
+\noindent\textbf{Topic: Throwable}\par
+\vspace{2ex}
+\noindent Notes: \dotfill
+\textbf{What is Throwable?}\\[1ex]
+\texttt{Throwable} is the \textbf{root class} of Java’s exception hierarchy.  
+All errors and exceptions in Java are subclasses of \texttt{Throwable}.  
+
+\vspace{2ex}
+
+\textbf{Purpose:}
+\begin{itemize}
+    \item Provides a common type for all exceptions and errors.
+    \item Allows handling of any exception or error using a single reference (e.g., \texttt{catch(Throwable t)}).
+    \item Defines key methods like \texttt{getMessage()}, \texttt{printStackTrace()}, and \texttt{toString()} for reporting problems.
+\end{itemize}
+
+
+
+\subsubsection{Exception}\label{subsub:err-exception}
+\vspace{1ex}
+\noindent\textbf{Topic: Exception}\par
+\vspace{2ex}
+\noindent Notes: \dotfill
+\textbf{What is Exception?}\\[1ex]
+An \textbf{Exception} is a \texttt{Throwable} object that represents a problem occurring during the execution of a program that can be caught and handled.  
+
+\vspace{2ex}
+
+\textbf{Purpose and Usage:}
+\begin{itemize}
+    \item Signals that something unexpected happened in the program.
+    \item Can be handled using \texttt{try-catch} blocks to prevent abrupt termination.
+    \item Divided into:
+    \begin{itemize}
+        \item \textbf{Checked Exceptions:} Must be caught or declared in method signature (e.g., \texttt{IOException}, \texttt{SQLException}).
+        \item \textbf{Unchecked Exceptions:} Runtime exceptions that do not need to be declared (e.g., \texttt{NullPointerException}, \texttt{ArithmeticException}).
+    \end{itemize}
+    \item Helps programmers write robust and fault-tolerant code.
+\end{itemize}
+
+
+
+\subsubsection{RuntimeException}\label{subsub:err-runtimeexception}
+\vspace{1ex}
+\noindent\textbf{Topic: RuntimeException}\par
+\vspace{2ex}
+\noindent Notes: \dotfill
+\textbf{What is RuntimeException?}\\[1ex]
+\texttt{RuntimeException} is a subclass of \texttt{Exception} that represents exceptions occurring during program execution at runtime.  
+
+\vspace{2ex}
+
+\textbf{Purpose and Usage:}
+\begin{itemize}
+    \item Represents \textbf{unchecked exceptions} that do not need to be declared in a method's \texttt{throws} clause.
+    \item Usually caused by programming errors like invalid operations or logic mistakes.
+    \item Common examples:
+    \begin{itemize}
+        \item \texttt{NullPointerException} – when accessing a null object.
+        \item \texttt{ArithmeticException} – when dividing by zero.
+        \item \texttt{ArrayIndexOutOfBoundsException} – when accessing invalid array index.
+    \end{itemize}
+    \item Allows the program to decide whether to catch it or let the JVM terminate the program.
+\end{itemize}
+
+
+
+\subsubsection{Error}\label{subsub:err-error}
+\vspace{1ex}
+\noindent\textbf{Topic: Error}\par
+\vspace{2ex}
+\noindent Notes: \dotfill
+\textbf{What is Error?}\\[1ex]
+An \textbf{Error} is a subclass of \texttt{Throwable} that represents serious problems that a program usually cannot handle.  
+
+\vspace{2ex}
+
+\textbf{Purpose and Usage:}
+\begin{itemize}
+    \item Indicates severe issues in the JVM or system environment, not caused by the application itself.
+    \item Programs generally should not try to catch or handle these errors.
+    \item Common examples:
+    \begin{itemize}
+        \item \texttt{OutOfMemoryError} – JVM runs out of memory.
+        \item \texttt{StackOverflowError} – infinite recursion or deep call stack.
+        \item \texttt{VirtualMachineError} – JVM internal problems.
+    \end{itemize}
+    \item Understanding errors helps in debugging and optimizing code, even if they cannot be directly handled.
+\end{itemize}
+
+
+
+\subsection{Checked Exceptions}\label{sub:err-checked}
+\vspace{1ex}
+\noindent\textbf{Topic: Checked Exceptions}\par
+\vspace{2ex}
+\noindent Notes: \dotfill
+\textbf{What are Checked Exceptions?}\\[1ex]
+\textbf{Checked Exceptions} are exceptions that are checked by the Java compiler at compile time.  
+The programmer must handle them using \texttt{try-catch} blocks or declare them with the \texttt{throws} keyword.
+
+\vspace{2ex}
+
+\textbf{Purpose and Usage:}
+\begin{itemize}
+    \item Ensures that the program handles potential problems that can occur during runtime.
+    \item Commonly occurs with external resources like files, databases, or network operations.
+    \item Examples include:
+    \begin{itemize}
+        \item \texttt{IOException} – when file or input/output operations fail.
+        \item \texttt{SQLException} – when database operations fail.
+        \item \texttt{FileNotFoundException} – when a file is missing.
+    \end{itemize}
+    \item Helps in writing reliable and robust code by forcing exception handling.
+\end{itemize}
+
+
+
+\subsection{Unchecked Exceptions}\label{sub:err-unchecked}
+\vspace{1ex}
+\noindent\textbf{Topic: Unchecked Exceptions}\par
+\vspace{2ex}
+\noindent Notes: \dotfill
+\textbf{What are Unchecked Exceptions?}\\[1ex]
+\textbf{Unchecked Exceptions} are exceptions that are not checked by the Java compiler at compile time.  
+They usually occur due to programming errors and do not require explicit handling with \texttt{try-catch} or \texttt{throws}.
+
+\vspace{2ex}
+
+\textbf{Purpose and Usage:}
+\begin{itemize}
+    \item Represent runtime problems that can occur anywhere in the program.
+    \item Include errors like invalid logic, improper API usage, or incorrect calculations.
+    \item Common examples:
+    \begin{itemize}
+        \item \texttt{NullPointerException} – accessing a null object.
+        \item \texttt{ArithmeticException} – dividing by zero.
+        \item \texttt{ArrayIndexOutOfBoundsException} – invalid array access.
+        \item \texttt{IllegalArgumentException} – illegal method arguments.
+    \end{itemize}
+    \item Helps identify programming mistakes during development.
+\end{itemize}
+
+
+
+\subsection{try block}\label{sub:err-try}
+\vspace{1ex}
+\noindent\textbf{Topic: try block}\par
+\vspace{2ex}
+\noindent Notes: \dotfill
+\textbf{What is try block?}\\[1ex]
+The \texttt{try} block is used to enclose the code that might throw an exception during execution.  
+
+\vspace{2ex}
+
+\textbf{Purpose and Usage:}
+\begin{itemize}
+    \item Allows the program to attempt execution of risky code while preparing to handle exceptions.
+    \item Any exception thrown inside the \texttt{try} block can be caught using one or more \texttt{catch} blocks.
+    \item Helps prevent abrupt termination of the program.
+    \item Can be paired with \texttt{finally} block to execute cleanup code regardless of exception occurrence.
+\end{itemize}
+
+
+
+\subsection{catch block}\label{sub:err-catch}
+\vspace{1ex}
+\noindent\textbf{Topic: catch block}\par
+\vspace{2ex}
+\noindent Notes: \dotfill
+\textbf{What is catch block?}\\[1ex]
+The \texttt{catch} block is used to handle exceptions that occur in the corresponding \texttt{try} block.  
+
+\vspace{2ex}
+
+\textbf{Purpose and Usage:}
+\begin{itemize}
+    \item Catches and processes exceptions thrown inside the \texttt{try} block.
+    \item Prevents the program from terminating abruptly due to unhandled exceptions.
+    \item Multiple \texttt{catch} blocks can be used to handle different types of exceptions separately.
+    \item Syntax ensures that specific exceptions are caught before more general ones.
+\end{itemize}
+
+
+
+\subsection{finally block}\label{sub:err-finally}
+\vspace{1ex}
+\noindent\textbf{Topic: finally block}\par
+\vspace{2ex}
+\noindent Notes: \dotfill
+\textbf{What is finally block?}\\[1ex]
+The \texttt{finally} block is used to execute code that must run \textbf{regardless of whether an exception occurs or not}.  
+
+\vspace{2ex}
+
+\textbf{Purpose and Usage:}
+\begin{itemize}
+    \item Commonly used for cleanup operations like closing files, releasing resources, or disconnecting database connections.
+    \item Executes after the \texttt{try} and \texttt{catch} blocks have completed.
+    \item Ensures important code is always executed, even if an exception is thrown or caught.
+    \item Optional; a \texttt{try} block can have \texttt{catch} without \texttt{finally}, but \texttt{finally} guarantees execution.
+\end{itemize}
+
+
+
+\subsection{throw keyword}\label{sub:err-throw}
+\vspace{1ex}
+\noindent\textbf{Topic: throw keyword}\par
+\vspace{2ex}
+\noindent Notes: \dotfill
+\textbf{What is \texttt{throw} keyword?}\\[1ex]
+The \texttt{throw} keyword is used to \textbf{explicitly throw an exception} from a method or block of code.  
+
+\vspace{2ex}
+
+\textbf{Purpose and Usage:}
+\begin{itemize}
+    \item Used to indicate that an abnormal condition has occurred in the program.
+    \item Can throw either checked or unchecked exceptions.
+    \item Only a single exception object can be thrown at a time.
+    \item Syntax: \texttt{throw new ExceptionType("message");}
+    \item Helps propagate errors to higher levels for handling or termination.
+\end{itemize}
+
+
+
+\subsection{throws keyword}\label{sub:err-throws}
+\vspace{1ex}
+\noindent\textbf{Topic: throws keyword}\par
+\vspace{2ex}
+\noindent Notes: \dotfill
+\textbf{What is \texttt{throws} keyword?}\\[1ex]
+The \texttt{throws} keyword is used in a method declaration to \textbf{specify the exceptions that a method might throw}.  
+
+\vspace{2ex}
+
+\textbf{Purpose and Usage:}
+\begin{itemize}
+    \item Informs the caller of the method about potential checked exceptions that need to be handled.
+    \item Can list multiple exceptions separated by commas.
+    \item Allows exception handling to be delegated to the method caller instead of handling it locally.
+    \item Syntax: \texttt{void myMethod() throws IOException, SQLException \{...\}}
+    \item Helps in building robust programs by explicitly declaring exception contracts.
+\end{itemize}
+
+
+
+\subsection{Multiple catch blocks}\label{sub:err-multicatch}
+\vspace{1ex}
+\noindent\textbf{Topic: Multiple catch blocks}\par
+\vspace{2ex}
+\noindent Notes: \dotfill
+\textbf{What are Multiple catch blocks?}\\[1ex]
+Multiple \texttt{catch} blocks allow a single \texttt{try} block to be followed by \textbf{more than one \texttt{catch} block} to handle different types of exceptions separately.  
+
+\vspace{2ex}
+
+\textbf{Purpose and Usage:}
+\begin{itemize}
+    \item Enables handling of different exceptions in specific ways.
+    \item Ensures that more specific exceptions are caught before more general ones.
+    \item Improves code clarity and robustness by separating exception handling logic.
+    \item Syntax: 
+    \begin{verbatim}
+    try {
+        // risky code
+    } catch(IOException e) {
+        // handle IO
+    } catch(SQLException e) {
+        // handle SQL
+    }
+    \end{verbatim}
+\end{itemize}
+
+
+\subsection{Nested try-catch}\label{sub:err-nested}
+\vspace{1ex}
+\noindent\textbf{Topic: Nested try-catch}\par
+\vspace{2ex}
+\noindent Notes: \dotfill
+\textbf{What is Nested try-catch?}\\[1ex]
+Nested \texttt{try-catch} refers to a \texttt{try} block placed inside another \texttt{try} block, allowing finer control over exception handling.  
+
+\vspace{2ex}
+
+\textbf{Purpose and Usage:}
+\begin{itemize}
+    \item Handles exceptions at different levels of code execution.
+    \item Inner \texttt{try} can catch exceptions specific to a smaller block of code.
+    \item Outer \texttt{try} handles exceptions not caught by inner blocks.
+    \item Useful when multiple operations may throw different exceptions, and each needs separate handling.
+    \item Helps maintain program stability by isolating risky operations.
+\end{itemize}
+
+
+
+\subsection{try-with-resources}\label{sub:err-trywith}
+\vspace{1ex}
+\noindent\textbf{Topic: try-with-resources}\par
+\vspace{2ex}
+\noindent Notes: \dotfill
+\textbf{What is try-with-resources?}\\[1ex]
+The \texttt{try-with-resources} statement is used to automatically manage resources (like files, streams, or database connections) that implement the \texttt{AutoCloseable} interface.  
+
+\vspace{2ex}
+
+\textbf{Purpose and Usage:}
+\begin{itemize}
+    \item Ensures that resources are automatically closed after use, even if an exception occurs.
+    \item Simplifies code by eliminating the need for explicit \texttt{finally} blocks to close resources.
+    \item Syntax:
+    \begin{verbatim}
+    try (ResourceType res = new ResourceType()) {
+        // use resource
+    } catch(Exception e) {
+        // handle exception
+    }
+    \end{verbatim}
+    \item Helps prevent resource leaks and improves program reliability.
+\end{itemize}
+
+
+
+\subsection{Custom Exceptions}\label{sub:err-custom}
+\vspace{1ex}
+\noindent\textbf{Topic: Custom Exceptions}\par
+\vspace{2ex}
+\noindent Notes: \dotfill
+\textbf{What are Custom Exceptions?}\\[1ex]
+Custom exceptions are user-defined exceptions that allow programmers to create meaningful exception types specific to their application's logic.  
+
+\vspace{2ex}
+
+\textbf{Purpose and Usage:}
+\begin{itemize}
+    \item Provides clearer error reporting for specific application scenarios.
+    \item Enhances code readability and maintainability by distinguishing different error types.
+    \item Created by extending the \texttt{Exception} or \texttt{RuntimeException} class.
+    \item Helps enforce business rules and handle domain-specific errors.
+    \item Example use cases: invalid user input, insufficient balance in banking apps, or unauthorized access.
+\end{itemize}
+
+
+
+\textbf{Java Example: Exception Handling Topics}
+
+\begin{lstlisting}[language=Java]
+import java.io.*;
+
+// Custom Exception
+class MyEx extends Exception {
+    MyEx(String msg) { super(msg); }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        // try-with-resources
+        try (BufferedReader br = new BufferedReader(new InputStreamReader(System.in))) {
+
+            // Nested try-catch + throw
+            try {
+                System.out.print("Enter number: ");
+                int n = Integer.parseInt(br.readLine());
+                if(n < 0) throw new MyEx("Negative number not allowed"); // throw
+
+                // Multiple catch blocks
+            } catch(MyEx e) {
+                System.out.println("Custom Exception: " + e.getMessage());
+            } catch(NumberFormatException e) {
+                System.out.println("Number format error");
+            }
+
+        } catch(IOException e) {  // try-with-resources + catch
+            System.out.println("IO error");
+        } finally { // finally block
+            System.out.println("Execution completed");
+        }
+
+        // throws example
+        try {
+            testThrows(-5);
+        } catch(MyEx e) {
+            System.out.println("Caught from throws: " + e.getMessage());
+        }
+    }
+
+    // Method demonstrating throws keyword
+    static void testThrows(int x) throws MyEx {
+        if(x < 0) throw new MyEx("Negative value in method");
+    }
+}
+\end{lstlisting}
+
+
+
+
+
+\subsection{Common Exceptions}\label{sub:err-common}
+\vspace{1ex}
+\noindent\textbf{Topic: Common Exceptions}\par
+\vspace{2ex}
+\noindent Notes: \dotfill
+\begin{itemize}
+    \item ArithmeticException
+    \item ArrayIndexOutOfBoundsException
+    \item ClassCastException
+    \item NullPointerException
+    \item NumberFormatException
+    \item IOException
+    \item FileNotFoundException
+    \item InterruptedException
+    \item IllegalArgumentException
+    \item IllegalStateException
+    \item IndexOutOfBoundsException
+    \item NoSuchElementException
+    \item SQLException
+    \item TimeoutException
+    \item UnsupportedOperationException
+\end{itemize}
+
+
+\subsubsection{NullPointerException}\label{subsub:err-npe}
+\vspace{1ex}
+\noindent\textbf{Topic: NullPointerException}\par
+\vspace{2ex}
+\noindent Notes: \dotfill
+\textbf{What is NullPointerException?}\\[1ex]
+A \texttt{NullPointerException} occurs when a program tries to use an object reference that has \textbf{not been initialized (null)}.  
+
+\vspace{1ex}
+\textbf{Common Cases:}
+\begin{itemize}
+    \item Calling a method on a null object.
+    \item Accessing or modifying a field of a null object.
+    \item Using null in array or collection operations.
+    \item Passing null to methods that don’t accept it.
+\end{itemize}
+
+
+
+\subsubsection{ArrayIndexOutOfBoundsException}\label{subsub:err-aioob}
+\vspace{1ex}
+\noindent\textbf{Topic: ArrayIndexOutOfBoundsException}\par
+\vspace{2ex}
+\noindent Notes: \dotfill
+\textbf{What is ArrayIndexOutOfBoundsException?}\\[1ex]
+An \texttt{ArrayIndexOutOfBoundsException} occurs when a program tries to access an array element with an \textbf{index that is outside the valid range} (less than 0 or greater than/equal to array length).  
+
+\vspace{1ex}
+\textbf{Common Cases:}
+\begin{itemize}
+    \item Accessing an array with a negative index.
+    \item Accessing an index greater than or equal to the array size.
+    \item Iterating beyond the bounds in loops.
+\end{itemize}
+
+
+\subsubsection{ArithmeticException}\label{subsub:err-arith}
+\vspace{1ex}
+\noindent\textbf{Topic: ArithmeticException}\par
+\vspace{2ex}
+\noindent Notes: \dotfill
+\textbf{What is ArithmeticException?}\\[1ex]
+An \texttt{ArithmeticException} occurs when an illegal arithmetic operation is performed, such as division by zero.  
+
+\vspace{1ex}
+\textbf{Common Cases:}
+\begin{itemize}
+    \item Division by zero (integer division).
+    \item Modulus by zero.
+    \item Overflow or underflow in arithmetic operations (rare in Java for int/long).
+\end{itemize}
+
+
+\subsubsection{NumberFormatException}\label{subsub:err-numberformat}
+\vspace{1ex}
+\noindent\textbf{Topic: NumberFormatException}\par
+\vspace{2ex}
+\noindent Notes: \dotfill
+\textbf{What is NumberFormatException?}\\[1ex]
+A \texttt{NumberFormatException} occurs when an attempt is made to convert a \textbf{string that is not a valid number} into a numeric type (like int, double, etc.).  
+
+\vspace{1ex}
+\textbf{Common Cases:}
+\begin{itemize}
+    \item Using \texttt{Integer.parseInt("abc")}.
+    \item Using \texttt{Double.parseDouble("12.3.4")}.
+    \item Converting an empty string \texttt{""} to a number.
+\end{itemize}
+
+
+
+\subsubsection{ClassCastException}\label{subsub:err-classcast}
+\vspace{1ex}
+\noindent\textbf{Topic: ClassCastException}\par
+\vspace{2ex}
+\noindent Notes: \dotfill
+\textbf{What is ClassCastException?}\\[1ex]
+A \texttt{ClassCastException} occurs when a program tries to **cast an object to a class of which it is not an instance**.  
+
+\vspace{1ex}
+\textbf{Common Cases:}
+\begin{itemize}
+    \item Downcasting to an incompatible subclass.
+    \item Casting objects from one type to another unrelated type.
+    \item Using collections without proper generics and casting objects incorrectly.
+\end{itemize}
+
+
+\subsubsection{IllegalArgumentException}\label{subsub:err-illegal}
+\vspace{1ex}
+\noindent\textbf{Topic: IllegalArgumentException}\par
+\vspace{2ex}
+\noindent Notes: \dotfill
+\textbf{What is IllegalArgumentException?}\\[1ex]
+An \texttt{IllegalArgumentException} occurs when a method receives an \textbf{illegal or inappropriate argument}.  
+
+\vspace{1ex}
+\textbf{Common Cases:}
+\begin{itemize}
+    \item Passing null to a method that does not accept it.
+    \item Providing out-of-range numeric values.
+    \item Supplying invalid enum or string values.
+\end{itemize}
+
+
+\subsubsection{IOException}\label{subsub:err-io}
+\vspace{1ex}
+\noindent\textbf{Topic: IOException}\par
+\vspace{2ex}
+\noindent Notes: \dotfill
+\textbf{What is IOException?}\\[1ex]
+An \texttt{IOException} occurs when an **input/output operation fails or is interrupted**.  
+
+\vspace{1ex}
+\textbf{Common Cases:}
+\begin{itemize}
+    \item Reading from or writing to a file that is inaccessible.
+    \item Network or stream failures.
+    \item Problems with file or directory creation, deletion, or access.
+\end{itemize}
+
+
+
+\subsubsection{FileNotFoundException}\label{subsub:err-fnf}
+\vspace{1ex}
+\noindent\textbf{Topic: FileNotFoundException}\par
+\vspace{2ex}
+\noindent Notes: \dotfill
+\textbf{What is FileNotFoundException?}\\[1ex]
+A \texttt{FileNotFoundException} occurs when a program tries to **access a file that does not exist or is inaccessible**.  
+
+\vspace{1ex}
+\textbf{Common Cases:}
+\begin{itemize}
+    \item Specifying an incorrect file path.
+    \item Attempting to read a file that has been deleted.
+    \item Lack of proper permissions to access the file.
+\end{itemize}
+
+
+
+
+\textbf{Java Example: Common Exceptions and Error Handling}
+
+\begin{lstlisting}[language=Java]
+class ExDemo {
+
+    // Method to demonstrate throw and throws
+    static void checkNumber(int n) throws IllegalArgumentException {
+        if(n < 0) throw new IllegalArgumentException("Negative not allowed");
+    }
+
+    public static void main(String[] args) {
+
+        // Multiple catch & nested try
+        try {
+            // NullPointerException
+            String s = null;
+            System.out.println(s.length());
+
+        } catch(NullPointerException e) {
+            System.out.println("Caught NullPointerException");
+        }
+
+        try {
+            // ArrayIndexOutOfBoundsException
+            int[] a = {1,2,3};
+            System.out.println(a[5]);
+
+        } catch(ArrayIndexOutOfBoundsException e) {
+            System.out.println("Caught ArrayIndexOutOfBoundsException");
+        }
+
+        try {
+            // ArithmeticException
+            int x = 10/0;
+
+        } catch(ArithmeticException e) {
+            System.out.println("Caught ArithmeticException");
+        }
+
+        try {
+            // NumberFormatException
+            int n = Integer.parseInt("abc");
+
+        } catch(NumberFormatException e) {
+            System.out.println("Caught NumberFormatException");
+        }
+
+        try {
+            // ClassCastException
+            Object obj = new Integer(5);
+            String str = (String)obj;
+
+        } catch(ClassCastException e) {
+            System.out.println("Caught ClassCastException");
+        }
+
+        try {
+            // IllegalArgumentException via method with throw
+            checkNumber(-5);
+
+        } catch(IllegalArgumentException e) {
+            System.out.println("Caught IllegalArgumentException");
+        }
+
+        try {
+            // IOException & FileNotFoundException
+            java.io.FileReader fr = new java.io.FileReader("nofile.txt");
+
+        } catch(java.io.FileNotFoundException e) {
+            System.out.println("Caught FileNotFoundException");
+        } catch(java.io.IOException e) {
+            System.out.println("Caught IOException");
+        } finally {
+            System.out.println("Finally block executed");
+        }
+    }
+}
+\end{lstlisting}
+
+
+
+
+
+
+\clearpage
+
+% 6 Additional Important OOP Topics
+\section{Additional Important OOP Topics}\label{sec:additional}
+\vspace{1ex}
+\noindent\textbf{Topic: Additional Important OOP Topics}\par
+\vspace{2ex}
+\noindent Notes: \dotfill
+
+\subsection{Packages}\label{sub:add-packages}
+\vspace{1ex}
+\noindent\textbf{Topic: Packages}\par
+\vspace{2ex}
+\noindent Notes: \dotfill
+
+\subsection{Superclass Object Class}\label{sub:add-objectclass}
+\vspace{1ex}
+\noindent\textbf{Topic: Superclass Object Class}\par
+\vspace{2ex}
+\noindent Notes: \dotfill
+
+\subsubsection{toString()}\label{subsub:add-tostring}
+\vspace{1ex}
+\noindent\textbf{Topic: toString()}\par
+\vspace{2ex}
+\noindent Notes: \dotfill
+
+\subsubsection{equals()}\label{subsub:add-equals}
+\vspace{1ex}
+\noindent\textbf{Topic: equals()}\par
+\vspace{2ex}
+\noindent Notes: \dotfill
+
+\subsubsection{hashCode()}\label{subsub:add-hashcode}
+\vspace{1ex}
+\noindent\textbf{Topic: hashCode()}\par
+\vspace{2ex}
+\noindent Notes: \dotfill
+
+\subsubsection{finalize()}\label{subsub:add-finalize}
+\vspace{1ex}
+\noindent\textbf{Topic: finalize()}\par
+\vspace{2ex}
+\noindent Notes: \dotfill
+
+\subsection{Static Keyword}\label{sub:add-static}
+\vspace{1ex}
+\noindent\textbf{Topic: Static Keyword}\par
+\vspace{2ex}
+\noindent Notes: \dotfill
+\textbf{What is Static Keyword?}\\[1ex]
+The \texttt{static} keyword in Java is used to **declare class-level variables, methods, blocks, or nested classes** that belong to the class itself rather than any object.  
+
+\vspace{1ex}
+\textbf{How it works:}
+\begin{itemize}
+    \item Static members are shared among all instances of the class.
+    \item They can be accessed **without creating an object**: \texttt{ClassName.member}.
+    \item Memory for static members is allocated in the **method area** (class memory) at class loading.
+\end{itemize}
+
+\vspace{1ex}
+\textbf{Importance:}
+\begin{itemize}
+    \item Saves memory since only one copy exists regardless of object count.
+    \item Useful for utility or helper methods, constants, and shared counters.
+    \item Enables global access across objects without needing object references.
+\end{itemize}
+
+
+\subsubsection{static variable}\label{subsub:add-staticvar}
+\vspace{1ex}
+\noindent\textbf{Topic: static variable}\par
+\vspace{2ex}
+\noindent Notes: \dotfill
+\textbf{What is Static Variable?}\\[1ex]
+A \texttt{static variable} (also called class variable) belongs to the **class**, not to any individual object. All objects of the class **share the same copy** of this variable.
+
+\vspace{1ex}
+\textbf{How it works:}
+\begin{itemize}
+    \item Declared with the \texttt{static} keyword inside a class.
+    \item Can be accessed using \texttt{ClassName.variable} without creating an object.
+    \item Memory is allocated in the **method area** at class loading, not in heap.
+\end{itemize}
+
+\vspace{1ex}
+\textbf{Importance:}
+\begin{itemize}
+    \item Saves memory by sharing one copy across all objects.
+    \item Useful for counters, constants, or shared data among objects.
+    \item Ensures consistent value across all instances.
+\end{itemize}
+
+\subsubsection{static method}\label{subsub:add-staticmethod}
+\vspace{1ex}
+\noindent\textbf{Topic: static method}\par
+\vspace{2ex}
+\noindent Notes: \dotfill
+\textbf{What is Static Method?}\\[1ex]
+A \texttt{static method} belongs to the **class** rather than any object. It can be called **without creating an instance** of the class.
+
+\vspace{1ex}
+\textbf{How it works:}
+\begin{itemize}
+    \item Declared using the \texttt{static} keyword.
+    \item Can only directly access **static variables** and other static methods.
+    \item Cannot access instance variables/methods directly because they belong to objects.
+    \item Memory is allocated in the **method area** at class loading.
+\end{itemize}
+
+\vspace{1ex}
+\textbf{Importance:}
+\begin{itemize}
+    \item Utility or helper methods (e.g., \texttt{Math.sqrt()}).
+    \item Shared methods across all objects without creating instances.
+    \item Saves memory as only one copy exists.
+\end{itemize}
+
+
+
+\subsubsection{static block}\label{subsub:add-staticblock}
+\vspace{1ex}
+\noindent\textbf{Topic: static block}\par
+\vspace{2ex}
+\noindent Notes: \dotfill
+\textbf{What is Static Block?}\\[1ex]
+A \texttt{static block} is a block of code inside a class, declared with the \texttt{static} keyword, that **runs only once when the class is loaded**.
+
+\vspace{1ex}
+\textbf{How it works:}
+\begin{itemize}
+    \item Executed automatically when the class is loaded into memory.
+    \item Useful for initializing static variables or performing one-time setup.
+    \item Memory for static block is in the **method area** along with class-level members.
+\end{itemize}
+
+\vspace{1ex}
+\textbf{Importance:}
+\begin{itemize}
+    \item Ensures proper initialization before any object is created or static method is called.
+    \item Useful for configuration, logging setup, or database connection initialization.
+\end{itemize}
+
+
+
+
+\textbf{Java Example: Static Keyword Topics}
+
+\begin{lstlisting}[language=Java]
+// Class demonstrating static keyword
+class A {
+    // Static variable (shared across all objects)
+    static int count;
+
+    // Static block (runs once when class is loaded)
+    static {
+        count = 100;
+        System.out.println("Static block executed, count = " + count);
+    }
+
+    // Static method (can be called without object)
+    static void show() {
+        System.out.println("Static method called, count = " + count);
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        // Access static variable without object
+        System.out.println("Initial count: " + A.count);
+
+        // Call static method without object
+        A.show();
+
+        // Modify static variable
+        A.count += 50;
+        A.show();
+
+        // Create objects to show static variable is shared
+        A obj1 = new A();
+        A obj2 = new A();
+        obj1.count += 10;
+        System.out.println("obj2 sees count: " + obj2.count); // shared among objects
+    }
+}
+\end{lstlisting}
+
+
+
+
+\subsection{Encapsulation vs Abstraction}\label{sub:add-encabs}
+\vspace{1ex}
+\noindent\textbf{Topic: Encapsulation vs Abstraction}\par
+\vspace{2ex}
+\noindent Notes: \dotfill
+
+\subsection{IS-A vs HAS-A}\label{sub:add-isa-vs-hasa}
+\vspace{1ex}
+\noindent\textbf{Topic: IS-A vs HAS-A}\par
+\vspace{2ex}
+\noindent Notes: \dotfill
+
+\subsection{Nested Classes}\label{sub:add-nested}
+\vspace{1ex}
+\noindent\textbf{Topic: Nested Classes}\par
+\vspace{2ex}
+\noindent Notes: \dotfill
+
+\subsubsection{Member Inner Class}\label{subsub:add-memberinner}
+\vspace{1ex}
+\noindent\textbf{Topic: Member Inner Class}\par
+\vspace{2ex}
+\noindent Notes: \dotfill
+
+\subsubsection{Static Nested Class}\label{subsub:add-staticnested}
+\vspace{1ex}
+\noindent\textbf{Topic: Static Nested Class}\par
+\vspace{2ex}
+\noindent Notes: \dotfill
+
+\subsubsection{Local Inner Class}\label{subsub:add-localinner}
+\vspace{1ex}
+\noindent\textbf{Topic: Local Inner Class}\par
+\vspace{2ex}
+\noindent Notes: \dotfill
+
+\subsubsection{Anonymous Inner Class}\label{subsub:add-anonymousinner}
+\vspace{1ex}
+\noindent\textbf{Topic: Anonymous Inner Class}\par
+\vspace{2ex}
+\noindent Notes: \dotfill
+
+\end{document}
